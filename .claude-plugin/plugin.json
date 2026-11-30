@@ -4,6 +4,7 @@
   "skills": [
     "./skills/app/app-dare-fix",
     "./skills/app/app-device-fix",
+    "./skills/app/app-docker-cache-fix",
     "./skills/app/app-entropy-fix",
     "./skills/app/app-fresh-fix",
     "./skills/app/app-game-state-fix",
