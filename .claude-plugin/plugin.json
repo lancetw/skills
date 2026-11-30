@@ -2,6 +2,7 @@
   "name": "lancetw-skills",
   "description": "Taiwan Traditional Chinese (繁體中文) skills for AI coding agents — Bible study, zh-TW knowledge and writing, productivity and dev tools.",
   "skills": [
+    "./skills/app/app-dare-fix",
     "./skills/app/app-device-fix",
     "./skills/app/app-entropy-fix",
     "./skills/app/app-fresh-fix",

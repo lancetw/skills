@@ -17,7 +17,7 @@ Adapted from @poteto: <https://x.com/poteto/status/2126754224843473374>
 
 A tame target gets tuning; an absurd one forces a different method. A 20% speedup gets a cache; 100x needs a profile and a new algorithm, or a layer deleted. Each of the four lines also carries its own judge: "without breaking anything", "property test", "prove or find counterexamples". The absurd target is safe only with that judge attached; without it the model reports a win it never measured.
 
-**The rewritten prompt is the deliverable. Do not run it**: running it is a new request the user makes after reading it.
+**The rewritten prompt is the deliverable. Do not run it**: running it is a new request the user makes after reading it. To run a dared target on a codebase, the user types `/app-dare-fix`.
 
 ## Modes
 
