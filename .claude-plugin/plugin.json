@@ -6,6 +6,7 @@
     "./skills/app/app-device-fix",
     "./skills/app/app-entropy-fix",
     "./skills/app/app-fresh-fix",
+    "./skills/app/app-game-state-fix",
     "./skills/app/app-state-fix",
     "./skills/app/app-surface-fix",
     "./skills/app/app-unwaterfall-fix",
