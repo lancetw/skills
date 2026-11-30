@@ -18,8 +18,7 @@ Adapted from @poteto: <https://x.com/poteto/status/2126754224843473374>
 > - turn every bug we've ever fixed into a property test
 > - find all implicit invariants, formally prove them or find counterexamples
 
-A tame target gets tuning; an absurd one forces a different method. The absurd target is safe only with a judge attached, fixed before work starts. This skill runs the work; to only write the prompt, use `dare`.
-
+A tame target gets tuning; an absurd one forces a different method. The absurd target is safe only with a judge attached, fixed before work starts.
 ## Modes
 
 | Mode | Dared target | Judge | Cheat the invariant blocks | Method |
