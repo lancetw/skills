@@ -45,7 +45,7 @@ A tame target gets tuning; an absurd one forces a different method. A 20% speedu
 5. **Floor** — the absurd target may hit a real wall: I/O bound, Amdahl's law, code that is proven needed. The prompt says to stop at the wall with the evidence (profile, lower bound, the failing test that keeps the code) and report the measured result against the baseline. A verified 8x beats a claimed 100x.
    Done when: the prompt names what counts as wall evidence.
 
-6. **Rewrite** — one prompt in the user's voice, short: target, baseline, invariant, judge, floor. It assumes a computer that can run the code; access that does not exist yet becomes its first step or a named blocker.
+6. **Rewrite** — one prompt in the user's voice: target, baseline, invariant, judge, floor. It assumes a computer that can run the code; access that does not exist yet becomes its first step or a named blocker.
    Done when: the checks below pass.
 
 ## Reply
@@ -60,11 +60,12 @@ Floor:     <what counts as wall evidence>
 <the rewritten prompt, in a fenced block, ready to paste>
 ```
 
-Write the lens lines in the conversation's language and the prompt in the language of the user's original prompt.
+Keep the five labels as written; write the lens lines in the conversation's language and the prompt in the language of the user's original prompt.
 
 ## Checks
 
 - The target is a number or a quantifier; "dramatically", "world-class" or "much faster" fail.
+- Baseline and target are the same measurement: same command, same cache state, same inputs. A wall the baseline already shows above the target (process startup, a network round trip) goes in Floor.
 - The judge is fixed before work starts and is not the model.
 - The invariant blocks this mode's cheat from the table.
 - One axis; everything else in the user's scope stays as asked.
