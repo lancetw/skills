@@ -1,6 +1,6 @@
 ---
 name: app-docker-cache-fix
-description: Find what invalidates a project's Docker build cache (instruction order, a wide build context, volatile args, missing cache mounts), measure which instructions re-run after each kind of small change, reorder and narrow the safe ones so an edit rebuilds only the layers it touches with a byte-equivalent image, and list the rest for review.
+description: Find what invalidates a project's Docker build cache (instruction order, a wide build context, volatile args, missing cache mounts), measure which instructions re-run after each kind of small change, reorder and narrow the safe ones so an edit rebuilds only the layers it touches with an equivalent image, and list the rest for review.
 disable-model-invocation: true
 argument-hint: "[Dockerfile, compose file or directory, default: current project]"
 ---
@@ -17,7 +17,7 @@ A layer is rebuilt when its instruction, its inputs or any layer above it change
 
 ## Rules
 
-- **The judge is which instructions re-ran, not seconds.** Time is noisy; the rebuilt list is not. Name an instruction by what it does (`RUN npm ci`), since step numbers shift when you reorder.
+- **The judge is which instructions re-ran, not seconds.** Time is noisy; the rebuilt list is not. Name an instruction by what it does (`RUN npm ci`), since step numbers shift when you reorder. Work is what counts: `RUN` and `ADD <url>` re-runs; an extra `COPY` that splitting adds is cheap.
 - **Baseline and result are the same measurement**: same builder, same base image digest, same scenarios, same context copy.
 - **Local only.** Never push an image, write to a registry cache, or prune the user's build cache. Measure on a builder this skill creates (`docker buildx create --name <unique> --driver docker-container`) and remove it at the end (`docker buildx rm <name>`).
 - **Scenario edits go in a copy of the build context** made with `cp -R`, not a git checkout: untracked files enter the context today and change the build.
@@ -56,11 +56,11 @@ Pick the fix that improves all three axes and makes none worse:
 - **DX**: a one-line source edit rebuilds in seconds locally and in CI.
 - **AX**: an agent's edit, build and test loop pays only for the layer it touched, and `.dockerignore` plus the instruction order read as the list of what enters the image.
 
-Prefer the smallest shape: `.dockerignore` entries for files the image never reads, then reordering (manifests and lockfile copied alone, install, then source; volatile `ARG` moved to the last stage that reads it), then a cache mount for the package manager, then splitting stages. For each Dockerfile:
+Prefer the smallest shape: reordering (manifests and lockfile copied alone, install, then source; volatile `ARG` moved to the last stage that reads it), then a cache mount for the package manager, then splitting stages. A `.dockerignore` entry is safe only for a path no `COPY` brings into the image; under `COPY . .` every entry removes a file from the image, so it goes to **For review**. For each Dockerfile:
 
-1. **Red check**: in a scratch copy, move the source copy above the install and confirm the judge reports the install as rebuilt. A judge that stays green is fixed before going on.
+1. **Red check**: in a scratch copy, drop one file from the image or change one file's mode, and confirm the equivalence check from step 2 reports it. A check that stays green is fixed before going on.
 2. **Change** the Dockerfile or `.dockerignore` and every compose, bake, CI or script line that depends on a stage name or path you touched.
-3. **Hold**: rerun every scenario on the same builder; each rebuilt list is equal or shorter, and none grew. Build the result cold and compare it with a cold build of the old Dockerfile using the step 2 lister: every difference is in the noise floor, or is the Dockerfile or `.dockerignore` itself copied in by `COPY . .`. Config is identical. Run the project's container smoke test or its test suite inside the image when it has one.
+3. **Hold**: rerun every scenario on the same builder; no `RUN` or `ADD <url>` re-runs in a scenario where the baseline had it cached, and at least one scenario loses one. Build the result cold and compare it with a cold build of the old Dockerfile using the step 2 lister: every difference is in the noise floor, or is the Dockerfile or `.dockerignore` itself copied in by `COPY . .`. Config is identical. Run the project's container smoke test or its test suite inside the image when it has one.
 4. **Commit** one Dockerfile per commit in a git repo, otherwise note the diff beside its record. A change that fails the hold is reverted and moves to **For review**.
 
 These go to **For review** instead of being changed: anything the equivalence check shows changes image content (dropping a secret or test file from the image included), base image tag or digest changes, CI or registry cache settings, installs without a lockfile, and moving secrets to `--mount=type=secret`.
