@@ -33,6 +33,7 @@ skills/
 | [humanizer-zh-tw](skills/knowledge/humanizer-zh-tw/SKILL.md) | Remove AI-generated traces from Chinese text |
 | [know-your-unknowns](skills/knowledge/know-your-unknowns/SKILL.md) | Surface unknowns as interactive HTML artifacts — 11 techniques for before, during, and after implementation |
 | [aim](skills/knowledge/aim/SKILL.md) | Rewrite a task prompt to aim higher in altitude, depth and range — returns the prompt, does not run it |
+| [dare](skills/knowledge/dare/SKILL.md) | Rewrite a tame prompt into a "delusional" one: one axis pushed 10–100x, locked to an invariant, an outside judge and an honest floor — returns the prompt, does not run it |
 
 ### Productivity &nbsp;·&nbsp; `skills/productivity/`
 
