@@ -56,6 +56,7 @@ skills/
 | [app-entropy-fix](skills/app/app-entropy-fix/SKILL.md) | Long-running architecture entropy reduction: converge on the day-one shape in rounds, each migrating every caller, deleting the old code and adding a regression guard |
 | [app-surface-fix](skills/app/app-surface-fix/SKILL.md) | Find implicit attack surfaces, declare them in one inventory guarded by a test without behavior change, list exposures for review with a local repro |
 | [app-docker-cache-fix](skills/app/app-docker-cache-fix/SKILL.md) | Find what invalidates the Docker build cache, measure which instructions re-run per small change, reorder the safe ones with an equivalent image, list the rest for review |
+| [app-instructions-fix](skills/app/app-instructions-fix/SKILL.md) | Turn agent-facing text into lints, tests and hooks that went red first, delete what restates the code, keep the rest only if a blinded ablation eval shows it helps |
 | [app-unwaterfall-fix](skills/app/app-unwaterfall-fix/SKILL.md) | Make independent awaits on hot paths concurrent, pinned by tests; list unsure or ordering-sensitive ones for review |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
