@@ -52,7 +52,6 @@ skills/
 | [app-state-fix](skills/app/app-state-fix/SKILL.md) | Find implicit state machines, make the safe ones explicit without behavior change, list impossible states for review |
 | [app-game-state-fix](skills/app/app-game-state-fix/SKILL.md) | Find implicit state machines in a game codebase, pin behavior with deterministic input replays, make the safe ones explicit without changing a frame, list glitch states for review |
 | [app-device-fix](skills/app/app-device-fix/SKILL.md) | Browser sweep across widths, touch and throttled 3G; fix what breaks with before/after screenshots |
-| [app-dare-fix](skills/app/app-dare-fix/SKILL.md) | Run a "delusional" target on a codebase: one axis pushed 10–100x with the judge committed first, until the judge passes or a measured wall stops it |
 | [app-entropy-fix](skills/app/app-entropy-fix/SKILL.md) | Long-running architecture entropy reduction: converge on the day-one shape in rounds, each migrating every caller, deleting the old code and adding a regression guard |
 | [app-surface-fix](skills/app/app-surface-fix/SKILL.md) | Find implicit attack surfaces, declare them in one inventory guarded by a test without behavior change, list exposures for review with a local repro |
 | [app-docker-cache-fix](skills/app/app-docker-cache-fix/SKILL.md) | Find what invalidates the Docker build cache, measure which instructions re-run per small change, reorder the safe ones with an equivalent image, list the rest for review |
