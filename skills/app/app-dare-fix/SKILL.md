@@ -33,25 +33,24 @@ An absurd target forces a different method; a tame one gets tuning. Stacked in o
 
 Why this order: Hunt's tests guard deletion; deletion leaves less to speed up; Refine runs last on the final shape. Goal 5 has no judge of its own, so it means the union of every judge above plus the repo's checks; anything only a reviewer could judge (naming, intent) goes to the report, not into code.
 
-**Documented surface**: what the README, docs, CLI help, routes or package exports promise users. Phase 0 characterizes it on inputs the docs cover; everything behind it is free to delete or rewrite, and inputs the docs leave open belong to Hunt. Removing or renaming a name on the surface is a pending decision, never a step.
+**Documented surface**: what the README, docs, CLI help or routes promise users, plus a declared export list (`__all__`, `exports` in `package.json`, a public index file). A name that is merely importable is not on it. Phase 0 characterizes it on inputs the docs cover; everything behind it is free to delete or rewrite, and inputs the docs leave open belong to Hunt. Removing or renaming a name on the surface is a pending decision, never a step; so is deleting code an existing test pins, since that test goes with it.
 
 ## Setup
 
 1. **Isolate.** `wt list` first: an existing `dare-fix` branch is a run to resume. Otherwise `wt switch --create dare-fix --no-cd -y` (no `wt` → `git worktree add`) and work in the path it prints. Reproduce the setup the worktree lacks instead of working in the main tree.
 2. **State file.** `mkdir -p "$(git rev-parse --path-format=absolute --git-common-dir)/dare-fix"` and keep `PROGRESS.md` there: outside the commits, shared by every worktree, survives a new session. Its first line is `phase: <n> <name>`; below it the baseline and judge command of every phase, the rethink list, the step log and the pending decisions. A run that finds it resumes at that phase.
-3. **Baseline.** Name the Magnitude metric: the hot command a user waits on. Measure it with the benchmark the judge will use, at least 5 runs, median and spread; measure process startup alone as a candidate floor. Record product line and dependency counts and other walls the baseline shows (a network round trip, an I/O bound).
-4. **Phase 0, judge first.** Write the characterization tests, corpus snapshot and benchmark, run them on the unchanged code, and commit them alone before any other change. Then break a copy in a temporary directory (one mutated line the judge should catch), watch the judge go red, and trash the copy. A judge that stays green is circular: fix it before phase 1.
+3. **Phase 0, judge first.** Name the Magnitude metric: the hot command a user waits on. Write the characterization tests, corpus snapshot and benchmark, passing the repo's lint, and run them on the unchanged code. Record the baseline with that benchmark (median and interquartile range of at least 11 runs), process startup measured alone as a candidate floor, product line and dependency counts, and other walls the baseline shows (a network round trip, an I/O bound). Commit the judge alone before any other change. Then break a copy in a temporary directory (one mutated line the judge should catch), watch the judge go red, and trash the copy. A judge that stays green is circular: fix it before phase 1.
    Done when the judge commit exists, passes on the unchanged code and went red on the broken copy.
-5. **Phase 1, rethink.** Re-derive the solution from the requirements as if nothing were built: data shapes, algorithms, layers, dependencies. Write it in the state file with the gap to the current code, each gap a candidate move tagged with its phase (2, 3 or 4) and expected effect. No code changes in this phase.
+4. **Phase 1, rethink.** Re-derive the solution from the requirements as if nothing were built: data shapes, algorithms, layers, dependencies. Write it in the state file with the gap to the current code, each gap a candidate move tagged with its phase (2, 3 or 4) and expected effect. No code changes in this phase.
 
 ## Step
 
-Phases 2 to 5 run in closed steps; setup and phases 0 and 1 cost none. Each phase gets an equal share of the budget, rounded up; steps a phase leaves unspent carry to the next.
+Phases 2 to 5 run in closed steps; setup and phases 0 and 1 cost none. Each phase gets a quarter of the budget, rounded down; steps a phase leaves unspent carry to the next, and the budget is a hard cap. Every step counts, kept or reverted.
 
 1. **Evidence.** Pick the next move from an instrument or the rethink list, never a hunch. Hunt: boundaries (empty, one, maximum, malformed, unicode, duplicate), error and timeout paths, concurrency and ordering, round trips, and the paths the corpus never reaches (the repo's coverage tool if it has one; otherwise say so and probe by hand). Subtraction: the deletion test on each module or layer, then `rg -F` every caller across code, strings, config and routes. Magnitude: the profile's top frame; a new algorithm or a deleted layer over tuning.
 2. **Classify** before changing anything. A pending decision, logged and skipped, when the move changes the documented surface or observable behavior, persisted data or schemas, security, or needs a product call. Hunt fixes a bug only when a doc, a docstring or comment at the code, or an existing test states the intended result; any other finding, crashes included, keeps its test in the framework's strict expected-failure form (`pytest.mark.xfail(strict=True)`, `test.failing`) and becomes a pending decision.
 3. **Change** the smallest thing that moves the phase's metric. Keep every caller working: migrate them, never leave old and new side by side; an alias kept only to spare a caller is a pending decision.
-4. **Judge.** Run this phase's judge and every earlier phase's. Kept only when all pass and the metric moved: Magnitude only when the A/B median gain, measured in one session against a checkout of the judge commit, exceeds the spread. Otherwise revert the step and log why.
+4. **Judge.** Run this phase's judge and every earlier phase's. Kept only when all pass and the metric moved: Magnitude only when, in one session with at least 11 interleaved runs of each, the step's upper quartile beats its parent's lower quartile; the reported ratio is against a checkout of the judge commit, measured the same way. Otherwise revert the step and log why.
 5. **Record** one commit per kept step, staged by path, and the step line in the state file: phase, move, metric before → after, judge result.
 6. **Print** the result block, then take the next step without asking.
 
@@ -74,7 +73,7 @@ After phase 5, or when the whole budget is spent: run every judge once more from
 
 ## Result block
 
-Print after every step, at every phase change, and last. A `/goal` evaluator sees only the transcript, so the stop signal must be printed, and only the final block says `done`:
+Print as chat text, not only into a file or tool output, after every step from phase 2 on, at every phase change, and last. A `/goal` evaluator sees only the transcript, so the stop signal must be printed, and only the final block says `done`:
 
 ```
 DARE-FIX RESULT
