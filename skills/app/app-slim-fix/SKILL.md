@@ -67,7 +67,7 @@ Done when every verdict is cut, reverted with a reason, or listed for review. Re
 
 ## 4. Lock
 
-Turn on the rules from step 2 in the linter and type checker the project already runs. A type or dead-branch rule earns its place when it fails on the code before the cuts and passes after. A size cap is set at the worst value left, unless the linter's default is looser. Fix violations instead of suppressing them. No linter → list the rules for review.
+Turn on the rules from step 2 in the linter and type checker the project already runs. A type or dead-branch rule earns its place when it fails on the code before the cuts and passes after. A size cap is set at the worst value left or the linter's default, whichever is higher. Fix violations instead of suppressing them. No linter → list the rules for review.
 
 ## 5. Report
 
