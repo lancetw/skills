@@ -1,11 +1,11 @@
 ---
-name: app-instructions-fix
+name: app-ablation-fix
 description: Audit every agent-facing instruction file in a repo (AGENTS.md, CLAUDE.md, rules, skills, docs agents are pointed at), delete claims that restate the code, turn enforceable ones into lints, tests or hooks that went red on a violating copy, then run a pre-registered, blinded ablation eval to keep only the text that measurably helps, and list the rest for review.
 disable-model-invocation: true
 argument-hint: "[path, default: current project] [--no-eval]"
 ---
 
-# App Instructions Fix
+# App Ablation Fix
 
 Target: the path in `$ARGUMENTS`, or the current project root. `--no-eval` stops after step 3.
 
@@ -53,7 +53,7 @@ Done when every remaining claim is judgment or a guardrail, and bytes per file b
 
 Costs 3 conditions × 3 replicates × each task agent runs, plus grading. State the count before the first run.
 
-1. **Pre-register** in `$(git rev-parse --git-common-dir)/instructions-fix/PLAN.md`, outside the commits, and record its sha256 in the report before any run; it is not edited after. It holds 1 to 2 real tasks from this repo's history (a merged change: its code and tests reverted on the step 3 HEAD give the start; its tests are the probes; a change that does not revert cleanly is swapped for another), the rubric, extra stress tests, the conditions, models, budgets and the prune rule. Compare neighbors, A vs B then B vs C. Default rule: drop the larger set unless its median beats the smaller one by 2 points on a 10-point rubric on at least one task and trails it by 2 on none. Run the probes on the start (red) and the start plus the change (green) first; a probe green on both sides is fixed before any run.
+1. **Pre-register** in `$(git rev-parse --git-common-dir)/ablation-fix/PLAN.md`, outside the commits, and record its sha256 in the report before any run; it is not edited after. It holds 1 to 2 real tasks from this repo's history (a merged change: its code and tests reverted on the step 3 HEAD give the start; its tests are the probes; a change that does not revert cleanly is swapped for another), the rubric, extra stress tests, the conditions, models, budgets and the prune rule. Compare neighbors, A vs B then B vs C. Default rule: drop the larger set unless its median beats the smaller one by 2 points on a 10-point rubric on at least one task and trails it by 2 on none. Run the probes on the start (red) and the start plus the change (green) first; a probe green on both sides is fixed before any run.
 2. **Conditions**: one commit each on that start, differing only in text paths, so the step 2 checks are the same in all three (check with `git diff --stat`): **A** full set, **B** root file plus only the text for the task's domain, **C** minimal root file, no skills or docs.
 3. **Isolate**: each replicate is a fresh agent process in a history-free copy of its condition commit (`git archive` into an empty directory, then `git init` and one commit): a worktree shares the object store, so `git log --all` would hand it the answer and the other conditions' text. Same model, effort, prompt and budget, no resumed session. Hold user-global instructions, memory, skills and MCP servers constant across conditions, empty where the runtime allows (a fresh, empty `CLAUDE_CONFIG_DIR` or `CODEX_HOME`), and keep each transcript as JSONL. The leak audit confirms what actually loaded.
 4. **Leak audit**: from each transcript, list the files the agent opened and the instruction text in its first request. A run that saw text outside its condition (user-global files, another copy or the original repo, the web) is discarded and re-run.
