@@ -9,6 +9,8 @@ argument-hint: "[path, route or service, default: current project]"
 
 Target: `$ARGUMENTS`, or the current project root minus vendored and generated code when empty.
 
+Adapted from @_dylanga: <https://x.com/_dylanga/status/2117099613022732412>
+
 A **waterfall** is two or more async calls awaited in sequence when neither needs the other, so each adds a full round-trip of latency for nothing.
 
 ## Steps
