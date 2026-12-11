@@ -9,7 +9,7 @@ argument-hint: "[path, default: current project] [max rounds, default 10]"
 
 Target: the path in `$ARGUMENTS`, or the current project root. Budget: the number in `$ARGUMENTS`, or 10 rounds.
 
-Adapted from Khazix, the `/goal` architecture-governance prompt: <https://x.com/Khazix0918/status/2126324185626734795>
+Adapted from @Khazix0918: <https://x.com/Khazix0918/status/2126324185626734795>
 
 **Core idea:** assume today is the product's first day, but every real requirement, business constraint and product shape is already known. Design the codebase that should exist, then converge on it through safe, incremental, verified refactors.
 
