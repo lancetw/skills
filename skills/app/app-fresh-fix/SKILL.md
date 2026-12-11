@@ -11,6 +11,8 @@ Target: `$ARGUMENTS`, or the current project root when empty.
 
 Adapted from @alexalbert__: <https://x.com/alexalbert__/status/2119884951550386671>
 
+> Read this entire project and find everything that’s broken, inconsistent, inefficient, or no longer needed. Fix what you’re sure about and list the rest for me to review.
+
 Each finding sits under one lens:
 
 - **Broken**: wrong output, crash, failing or skipped test, dead link, config pointing at nothing.

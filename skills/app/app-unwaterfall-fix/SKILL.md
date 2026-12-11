@@ -11,6 +11,8 @@ Target: `$ARGUMENTS`, or the current project root minus vendored and generated c
 
 Adapted from @_dylanga: <https://x.com/_dylanga/status/2117099613022732412>
 
+> do a deep scan of all hot paths and fix any unnecessary sequential async functions calls
+
 A **waterfall** is two or more async calls awaited in sequence when neither needs the other, so each adds a full round-trip of latency for nothing.
 
 ## Steps

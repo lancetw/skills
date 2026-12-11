@@ -11,6 +11,8 @@ Target: the path in `$ARGUMENTS`, or the current project root. Budget: the numbe
 
 Adapted from @Khazix0918: <https://x.com/Khazix0918/status/2126324185626734795>
 
+> /goal 对整个代码库进行系统性的架构降熵、规范化归一、模块解耦和复杂度治理，将其逐步演进为一个高度规整、极易理解、极易维护、适合大量 Agent 并行开发的工程系统。
+
 **Core idea:** assume today is the product's first day, but every real requirement, business constraint and product shape is already known. Design the codebase that should exist, then converge on it through safe, incremental, verified refactors.
 
 ## Lenses

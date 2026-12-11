@@ -11,6 +11,8 @@ Target: `$ARGUMENTS`, or the dev server that is already running when empty, open
 
 Adapted from @emilkowalski: <https://x.com/emilkowalski/status/2120508498236596597>
 
+> Test this in the browser at different widths, with touch emulation, and on a throttled 3G connection. Fix anything that looks broken or feels off. Save a before and after screenshot for every fix and send me a summary afterwards.
+
 ## Setup
 
 - **Shots dir**: put screenshots in `<session scratchpad>/polish/` (no scratchpad means `mktemp -d`), outside the repo. Every path inside a browser script must be a literal absolute path, because the script inherits neither cwd nor env.
