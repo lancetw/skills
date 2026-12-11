@@ -9,6 +9,8 @@ argument-hint: "[path, default: current project]"
 
 Target: `$ARGUMENTS`, or the current project root when empty.
 
+Adapted from @alexalbert__: <https://x.com/alexalbert__/status/2119884951550386671>
+
 Each finding sits under one lens:
 
 - **Broken**: wrong output, crash, failing or skipped test, dead link, config pointing at nothing.

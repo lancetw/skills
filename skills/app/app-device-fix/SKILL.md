@@ -9,6 +9,8 @@ argument-hint: "[URL or routes, default: the running dev server]"
 
 Target: `$ARGUMENTS`, or the dev server that is already running when empty, opening its home page and the routes it links to directly. If nothing is running, start the project's dev script. If it still isn't clear what to test, ask.
 
+Adapted from @emilkowalski: <https://x.com/emilkowalski/status/2120508498236596597>
+
 ## Setup
 
 - **Shots dir**: put screenshots in `<session scratchpad>/polish/` (no scratchpad means `mktemp -d`), outside the repo. Every path inside a browser script must be a literal absolute path, because the script inherits neither cwd nor env.
