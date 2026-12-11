@@ -9,6 +9,8 @@ argument-hint: "[path or feature, default: current project]"
 
 Target: `$ARGUMENTS`, or the current project root minus vendored and generated code when empty.
 
+Adapted from @steveruizok: <https://x.com/steveruizok/status/2116552016218710389>
+
 An **implicit state machine** is a lifecycle whose legal states and transitions live only in the programmer's head: spread across booleans (`isLoading`, `isError`, `hasData`), nullable fields that must agree, status strings compared ad hoc, or effects that set each other off. It works until two pieces drift and the app lands in an **impossible state**, one no transition was meant to produce.
 
 ## 1. Sweep for signals
