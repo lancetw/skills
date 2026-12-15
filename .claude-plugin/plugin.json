@@ -9,6 +9,7 @@
     "./skills/app/app-entropy-fix",
     "./skills/app/app-fresh-fix",
     "./skills/app/app-game-state-fix",
+    "./skills/app/app-shift-fix",
     "./skills/app/app-slim-fix",
     "./skills/app/app-state-fix",
     "./skills/app/app-surface-fix",

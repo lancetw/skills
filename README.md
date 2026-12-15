@@ -59,6 +59,7 @@ skills/
 | [app-ablation-fix](skills/app/app-ablation-fix/SKILL.md) | Turn agent-facing text into lints, tests and hooks that went red first, delete what restates the code, keep the rest only if a blinded ablation eval shows it helps |
 | [app-slim-fix](skills/app/app-slim-fix/SKILL.md) | Cut lines and branches 2-4x without behavior change: question every abstraction, let strict types and discriminated unions remove branches, lock it with lint rules |
 | [app-unwaterfall-fix](skills/app/app-unwaterfall-fix/SKILL.md) | Make independent awaits on hot paths concurrent, pinned by tests; list unsure or ordering-sensitive ones for review |
+| [app-shift-fix](skills/app/app-shift-fix/SKILL.md) | Record every layout shift on a slow, uncached load and after interaction; fix the cause, with a before/after video per fix |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
