@@ -60,6 +60,7 @@ skills/
 | [app-slim-fix](skills/app/app-slim-fix/SKILL.md) | Cut lines and branches 2-4x without behavior change: question every abstraction, let strict types and discriminated unions remove branches, lock it with lint rules |
 | [app-unwaterfall-fix](skills/app/app-unwaterfall-fix/SKILL.md) | Make independent awaits on hot paths concurrent, pinned by tests; list unsure or ordering-sensitive ones for review |
 | [app-shift-fix](skills/app/app-shift-fix/SKILL.md) | Record every layout shift on a slow, uncached load and after interaction; fix the cause, with a before/after video per fix |
+| [app-skeleton-fix](skills/app/app-skeleton-fix/SKILL.md) | Measure the loaded UI in its different states, then size every skeleton to it and prove the boxes match |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
