@@ -64,6 +64,7 @@ skills/
 | [app-keyboard-fix](skills/app/app-keyboard-fix/SKILL.md) | Walk every screen, menu, modal and form with the keyboard only; fix lost, trapped, skipped and invisible focus with real elements |
 | [app-words-fix](skills/app/app-words-fix/SKILL.md) | Cut taglines, helper text and secondary labels; where a screen needed them, fix the layout instead |
 | [app-slop-fix](skills/app/app-slop-fix/SKILL.md) | Remove the 75% of a UI that is agent slop: name each screen's job, rebuild it from what serves that job, report the measured share removed |
+| [app-scale-fix](skills/app/app-scale-fix/SKILL.md) | List the 5 biggest hierarchy and density problems, then rebuild every page on one spacing scale, one type scale and max 5 color tokens |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
