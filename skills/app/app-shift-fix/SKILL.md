@@ -37,7 +37,7 @@ const OBSERVER = `(() => {
     for (const e of list.getEntries()) window.__shifts.push({
       at: Math.round(e.startTime), score: +e.value.toFixed(4), afterInput: e.hadRecentInput,
       moved: e.sources.map(({ node, previousRect: a, currentRect: b }) => ({ node: name(node), // rects are clipped to the viewport and empty outside it
-        move: !b.height ? "left the view" : !a.height ? "entered the view" : `${Math.round(b.x - a.x)}, ${Math.round(b.y - a.y)} px` })),
+        move: !b.height ? "left the view" : !a.height ? "entered the view" : Math.round(b.x - a.x) + ", " + Math.round(b.y - a.y) + " px" })),
     });
   }).observe({ type: "layout-shift", buffered: true });
 })()`;
