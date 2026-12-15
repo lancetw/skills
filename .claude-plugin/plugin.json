@@ -6,6 +6,7 @@
     "./skills/app/app-ablation-fix",
     "./skills/app/app-bundle-fix",
     "./skills/app/app-dare-fix",
+    "./skills/app/app-delusional-fix",
     "./skills/app/app-device-fix",
     "./skills/app/app-docker-cache-fix",
     "./skills/app/app-entropy-fix",
