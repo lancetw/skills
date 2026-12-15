@@ -46,7 +46,7 @@ async function compare(page, url, apiPattern, root) {
 1. **Inventory.** Search for skeletons by name and by look: `Skeleton`, `shimmer`, `placeholder`, `animate-pulse`, `Suspense` fallbacks, `loading.*` route files, and grey fixed-size blocks under any other class name. Pair each with the component it stands in for and the request that replaces it.
    Done when every skeleton has a pair, or is listed as an orphan.
 
-2. **Measure the loaded UI** at 390, 768 and 1440 px wide, with `mobile: true` at all three so a scrollbar never changes the width, in each state real data produces: few, typical and many items; shortest and longest text; optional parts missing. Use the app's own seed data or mocks. Record the root box and the leaf boxes per state.
+2. **Measure the loaded UI** at 390, 768 and 1440 px wide, here with `mobile: true` at all three, so a scrollbar never changes the width, in each state real data produces: few, typical and many items; shortest and longest text; optional parts missing. Use the app's own seed data or mocks. Record the root box and the leaf boxes per state.
    Done when every pair has a size per state and width.
 
 3. **Compare.** Run `compare()` for the typical state at each width. A skeleton fetched by the server never appears as a browser request: delay the data function locally, without committing it, and call `boxes()` in both phases. Record the difference in root height, row height, row count and the position of each leaf.
