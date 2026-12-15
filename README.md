@@ -43,6 +43,7 @@ skills/
 | [share-preview](skills/productivity/share-preview/SKILL.md) | Hand over a checked link to a page served on this computer: a Tailscale `*.ts.net` link for your own devices, or a Cloudflare Quick Tunnel link only listed emails can open |
 | [weather-hint-tw](skills/productivity/weather-hint-tw/SKILL.md) | Friendly weather reminders with outfit advice, auto IP detection |
 | [repo-verify-skill](skills/productivity/repo-verify-skill/SKILL.md) | Build, tune or take stock of a repo's verify skill: the smoke test an agent runs to prove a change works end to end, done only once it passes on the current commit and fails on a deliberately broken copy |
+| [repo-design-guard](skills/productivity/repo-design-guard/SKILL.md) | Make agents follow a repo's design system: a `DESIGN.md` with the token roles, machine checks that fail on misuse, and a review skill that scores a screen against the rules |
 
 ### App &nbsp;·&nbsp; `skills/app/`
 
