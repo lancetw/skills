@@ -76,12 +76,13 @@ EOF
 
    ```bash
    uvx --from 'fonttools[woff]' fonttools varLib.instancer full.woff2 wght=400:700 -o ranged.ttf
-   uvx --from 'fonttools[woff]' pyftsubset ranged.ttf --unicodes="$CORE" --layout-features+=tnum --no-hinting --flavor=woff2 --output-file=core.woff2
-   uvx --from 'fonttools[woff]' pyftsubset ranged.ttf --unicodes="$EXTENDED" --layout-features+=tnum --no-hinting --flavor=woff2 --output-file=extended.woff2
+   uvx --from 'fonttools[woff]' pyftsubset ranged.ttf --unicodes="$CORE" --layout-features+=tnum --glyph-names --no-hinting --flavor=woff2 --output-file=core.woff2
+   uvx --from 'fonttools[woff]' pyftsubset ranged.ttf --unicodes="$EXTENDED" --layout-features+=tnum --glyph-names --no-hinting --flavor=woff2 --output-file=extended.woff2
    ```
 
    - **Core**: ASCII, the punctuation most pages use (curly quotes, dashes, ellipsis), and any other character most pages use, such as é on a French site. Preload it, and only it.
    - **Extended**: the rest. Have the script subtract the core's characters, as `pyftsubset` has no exclude option.
+   - Keep `--glyph-names`: without it, Chrome on macOS draws small text with different edges, for about 3% smaller files.
    - `pyftsubset` drops features such as `tnum`, `ss01` and `zero` unless named, so list every one the site turns on.
    - Limit an axis to the range in use. This rounds the outlines a little, so diff it on its own; pin it to one value only when nothing overrides it.
    - Hinting affects Windows at small sizes. If the site has Windows users and the font is hinted, keep it or ask.
