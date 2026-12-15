@@ -72,6 +72,7 @@ skills/
 | [app-verifiable-fix](skills/app/app-verifiable-fix/SKILL.md) | Make one change fully verifiable: a claim list, a check per claim that went red without the change, and a run the way its user meets it |
 | [app-simple-fix](skills/app/app-simple-fix/SKILL.md) | Ask "could this be simpler?" of the change just made, swap in the simplest version that keeps every requirement, repeat until nothing is left |
 | [app-delusional-fix](skills/app/app-delusional-fix/SKILL.md) | Run one of four "delusional" targets (100x faster, half the code deleted, every fixed bug a property test, every implicit invariant proved or broken) with its judge committed first |
+| [app-sdlc-fix](skills/app/app-sdlc-fix/SKILL.md) | Audit how ready a repo is for coding agents to ship unattended (code they copy, self-verification, formal targets, agent rules, one feedback loop), then rank the 3 to 5 tasks to do first and wait for approval |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 

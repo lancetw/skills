@@ -16,6 +16,7 @@
     "./skills/app/app-hindsight-fix",
     "./skills/app/app-keyboard-fix",
     "./skills/app/app-scale-fix",
+    "./skills/app/app-sdlc-fix",
     "./skills/app/app-shift-fix",
     "./skills/app/app-simple-fix",
     "./skills/app/app-skeleton-fix",
