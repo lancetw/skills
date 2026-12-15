@@ -9,7 +9,7 @@ argument-hint: "[magnitude|subtraction|sweep|proof, or a task in words] [path, d
 
 Target: the path in `$ARGUMENTS`, or the current project root. Mode: the mode or task in `$ARGUMENTS`. Budget: the number in `$ARGUMENTS`, or 20 steps.
 
-Adapted from @poteto: <https://x.com/poteto/status/2126754224843473374>
+Adapted from @poteto: <https://x.com/poteto/status/2126754224843473374>, as collected in <https://aiforui.dev/prompts>
 
 > make this 100x faster
 > delete half the codebase without breaking anything

@@ -9,7 +9,7 @@ argument-hint: "[path or the workload that is slow, default: current project] [m
 
 Target: the path or workload in `$ARGUMENTS`, or the current project. Budget: the number in `$ARGUMENTS`, or 20 attempts.
 
-Adapted from @tobi, told by @davidsenra: <https://x.com/davidsenra/status/2132138897333243911>
+Adapted from @tobi, told by @davidsenra: <https://x.com/davidsenra/status/2132138897333243911>, as collected in <https://aiforui.dev/prompts>
 
 > Hey my really cracked engineering friend had a look at what we're doing here and told me there was like a 10x improvement in runtime speed and I just can't find it. Can you help?
 

@@ -9,7 +9,7 @@ argument-hint: "[path, default: current project] [days, default 7]"
 
 Target: the path in `$ARGUMENTS`, or the current project. Window: the number of days in `$ARGUMENTS`, or 7.
 
-Adapted from @steveruizok: <https://x.com/steveruizok/status/2124233664326467953>
+Adapted from @steveruizok: <https://x.com/steveruizok/status/2124233664326467953>, as collected in <https://aiforui.dev/prompts>
 
 > Look at the last week of bugfixes. If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?
 

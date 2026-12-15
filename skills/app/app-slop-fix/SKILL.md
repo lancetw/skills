@@ -9,7 +9,7 @@ argument-hint: "[URL, routes or component, default: every screen]"
 
 Target: `$ARGUMENTS`, or every screen of the running app when empty, starting the project's dev script if nothing is running.
 
-Adapted from @LukeW: <https://x.com/LukeW/status/2122490348337565697>
+Adapted from @LukeW: <https://x.com/LukeW/status/2122490348337565697>, as collected in <https://aiforui.dev/prompts>
 
 > remove the 75% of this UI that's agent slop.
 

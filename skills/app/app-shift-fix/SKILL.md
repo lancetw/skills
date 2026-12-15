@@ -9,7 +9,7 @@ argument-hint: "[URL or routes, default: every route of the running app]"
 
 Target: `$ARGUMENTS`, or every route of the app when empty. Serve the production build locally if the project has one: a dev server injects styles late and shows shifts users never get. Otherwise use the dev server.
 
-Adapted from @emilkowalski: <https://x.com/emilkowalski/status/2127799873571336547>
+Adapted from @emilkowalski: <https://x.com/emilkowalski/status/2127799873571336547>, as collected in <https://aiforui.dev/prompts>. Some of the checks and causes below follow his Fix Layout Shift skill: <https://aiforui.dev/skills/fix-layout-shift>
 
 > Load every page in my app with a slow connection and cache disabled, at mobile and desktop widths.
 >

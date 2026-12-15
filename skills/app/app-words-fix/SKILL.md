@@ -9,7 +9,7 @@ argument-hint: "[URL, routes or component, default: every screen]"
 
 Target: `$ARGUMENTS`, or every screen of the running app when empty, starting the project's dev script if nothing is running.
 
-Adapted from @Voxyz_ai: <https://x.com/Voxyz_ai/status/2113254050170843418>
+Adapted from @Voxyz_ai: <https://x.com/Voxyz_ai/status/2113254050170843418>, as collected in <https://aiforui.dev/prompts>
 
 > Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
 

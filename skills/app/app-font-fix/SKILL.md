@@ -9,7 +9,7 @@ argument-hint: "[URL or routes, default: the whole site]"
 
 Target: `$ARGUMENTS`, or every page of the site when empty, served locally from a production build.
 
-Adapted from @shuding: <https://x.com/shuding/status/2115855028737200211>
+Adapted from @shuding: <https://x.com/shuding/status/2115855028737200211>. Quoted as condensed in <https://aiforui.dev/prompts>; the license, character and font-tool rules below come from the full prompt in that post.
 
 > Make this site's web fonts load faster without changing how anything looks. Don't touch font-display or the fallback fonts.
 >

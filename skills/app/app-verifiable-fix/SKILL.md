@@ -9,7 +9,7 @@ argument-hint: "[the change: a plan, branch, PR or commit; default: the current 
 
 Target: the change in `$ARGUMENTS`: a description of work not started, a branch, a PR or a commit. Empty → the uncommitted diff, else the branch against its base, else the change this conversation is about. Best run before the first edit.
 
-Adapted from @mattpocockuk: <https://x.com/mattpocockuk/status/2118313863917564136>
+Adapted from @mattpocockuk: <https://x.com/mattpocockuk/status/2118313863917564136>, as collected in <https://aiforui.dev/prompts>
 
 > How do we make this change fully verifiable?
 

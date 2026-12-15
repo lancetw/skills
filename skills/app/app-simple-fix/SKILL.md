@@ -9,7 +9,7 @@ argument-hint: "[path, commit or branch, default: the change just made]"
 
 Target: `$ARGUMENTS`, or the change just made when empty: the uncommitted diff, else the branch against its base, else the last commit. A path means that file or folder as it stands. Nothing else is in scope; for a whole codebase use app-slim-fix.
 
-Adapted from @dhh: <https://x.com/dhh/status/2118712924218773709>
+Adapted from @dhh: <https://x.com/dhh/status/2118712924218773709>, as collected in <https://aiforui.dev/prompts>
 
 > could this be simpler?
 

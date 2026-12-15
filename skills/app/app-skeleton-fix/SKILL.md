@@ -9,7 +9,7 @@ argument-hint: "[route or component, default: every skeleton in the app]"
 
 Target: `$ARGUMENTS`, or every skeleton in the app when empty. Run it against the dev server, starting the project's dev script if nothing is running.
 
-Adapted from @aidenybai: <https://x.com/aidenybai/status/2112012000272564532>
+Adapted from @aidenybai: <https://x.com/aidenybai/status/2112012000272564532>, as collected in <https://aiforui.dev/prompts>
 
 > Audit my skeleton UIs. First measure my loaded UIs in different states with Playwright, then size my Skeleton components to those real UIs
 

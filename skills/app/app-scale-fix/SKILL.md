@@ -9,7 +9,7 @@ argument-hint: "[URL or routes, default: every page]"
 
 Target: `$ARGUMENTS`, or every page of the running app when empty, starting the project's dev script if nothing is running.
 
-Adapted from @Voxyz_ai: <https://x.com/Voxyz_ai/status/2121981549713457427>
+Adapted from @Voxyz_ai: <https://x.com/Voxyz_ai/status/2121981549713457427>, as collected in <https://aiforui.dev/prompts>
 
 > Run my app, open every page in Chrome yourself and screenshot it. List the 5 biggest hierarchy and density problems first. Then define a spacing scale, type scale and max 5 color tokens. Rebuild using only those. No gradients. Screenshot at 1440 and 390, fix what looks off
 

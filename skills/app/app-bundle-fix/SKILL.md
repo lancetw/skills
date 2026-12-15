@@ -9,7 +9,7 @@ argument-hint: "[routes, default: every route of the production build]"
 
 Target: the routes in `$ARGUMENTS`, or every route when empty (one example per dynamic route).
 
-Adapted from @pontusab: <https://x.com/pontusab/status/2128231120923967979>
+Adapted from @pontusab: <https://x.com/pontusab/status/2128231120923967979>, as collected in <https://aiforui.dev/prompts>
 
 > Do a production build and record the gzipped initial JS and LCP. Find the biggest dependencies and routes, then lazy-load anything not needed on first paint and prefetch it on hover. Verify nothing breaks, then show a before/after table.
 
