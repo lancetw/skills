@@ -70,6 +70,7 @@ skills/
 | [app-bundle-fix](skills/app/app-bundle-fix/SKILL.md) | Measure gzipped initial JS and LCP on a production build, lazy-load what first paint does not need, prefetch it on hover, show a before/after table |
 | [app-font-fix](skills/app/app-font-fix/SKILL.md) | Cut web fonts to what the site uses, split them into a preloaded core and an on-demand rest, and prove with pixel diffs that nothing looks different |
 | [app-verify-fix](skills/app/app-verify-fix/SKILL.md) | Make one change fully verifiable: a claim list, a check per claim that went red without the change, and a run the way its user meets it |
+| [app-simple-fix](skills/app/app-simple-fix/SKILL.md) | Ask "could this be simpler?" of the change just made, swap in the simplest version that keeps every requirement, repeat until nothing is left |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
