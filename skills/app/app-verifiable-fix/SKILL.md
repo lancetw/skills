@@ -1,11 +1,11 @@
 ---
-name: app-verify-fix
+name: app-verifiable-fix
 description: Make one change fully verifiable, before or after it is written. Turns the change into claims, gives each claim an instrument that can see it, builds whatever is missing, watches every check fail without the change and pass with it, then uses the result the way its user would.
 disable-model-invocation: true
 argument-hint: "[the change: a plan, branch, PR or commit; default: the current diff]"
 ---
 
-# App Verify Fix
+# App Verifiable Fix
 
 Target: the change in `$ARGUMENTS`: a description of work not started, a branch, a PR or a commit. Empty → the uncommitted diff, else the branch against its base, else the change this conversation is about. Best run before the first edit.
 
