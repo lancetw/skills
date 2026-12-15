@@ -2,12 +2,16 @@
 name: app-sdlc-fix
 description: Redesign how a repo builds software so coding agents can ship in it without someone watching every attempt. Audits the code agents copy from, how they can see their change run, where property tests or formal methods pay off, which agent rules earn their place, and one feedback loop, then ranks the 3 to 5 tasks to do first. Waits for approval by default; can also stop at the audit or do the quick wins.
 disable-model-invocation: true
-argument-hint: "[audit|plan|fix, default: plan] [path, default: current project] [recent agent mistakes or painful subsystems, in words]"
+argument-hint: "[audit|plan|quick-wins, default: plan] [path, default: current project] [recent agent mistakes or painful subsystems, in words]"
 ---
 
 # App SDLC Fix
 
-Target: the path in `$ARGUMENTS`, or the current project. Any other words in `$ARGUMENTS` are known agent mistakes, recurring review comments or painful subsystems: start there. None given → infer them from the repo.
+Arguments: `$ARGUMENTS`
+
+- **Mode**: the first word, only when it is exactly `audit`, `plan` or `quick-wins`. Anything else → `plan`.
+- **Target**: a path that exists, or the current project.
+- **Known trouble**: every other word. Agent mistakes, recurring review comments or painful subsystems to start from, never an order to edit. None given → infer them from the repo.
 
 Adapted from @ericzakariasson: <https://x.com/ericzakariasson/status/2132605256504955043>
 
@@ -21,7 +25,7 @@ Treat the repo like a commercial kitchen, where good judgment is built into the 
 |------|------|
 | `audit` | Part 1, then the report. Changes nothing. |
 | `plan` (default) | Part 1, then the report with a plan per task. Asks which task to start on and waits. Part 2 runs on the approved ones. |
-| `fix` | Part 1, then Part 2 at once on the quick wins. The rest is listed for review. |
+| `quick-wins` | Part 1, then Part 2 at once on the quick wins. The rest is listed for review. |
 
 ## The pyramid
 
@@ -39,7 +43,7 @@ Read the code, git history, CI and lint config, dev and test setup, and agent in
 ### 1. The code agents inherit
 
 - **Patterns that spread.** Count lint, compiler and type suppressions by rule and folder (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `#[allow(...)]`, `# noqa`, `# type: ignore`), plus legacy workarounds and error-prone APIs an agent would copy.
-- **Where mistakes came from.** Take the mistakes in `$ARGUMENTS`, recent reverts and fixup commits, and review comments where `gh` or `glab` works. For each, read the neighboring files the agent would have read and find the example or API that led it astray. That example is the target, before any new instruction.
+- **Where mistakes came from.** Take the known trouble, recent reverts and fixup commits, and review comments where `gh` or `glab` works. For each, read the neighboring files the agent would have read and find the example or API that led it astray. That example is the target, before any new instruction.
 - **Foundational cleanups.** Name the top 3 to 5 old patterns a senior engineer with a free week would delete, replace with a cleaner API, or ban with a lint or CI rule.
 
 ### 2. Hands and eyes
@@ -83,7 +87,7 @@ Short, with file references, sections 1 to 5 in order. End with the **shortlist*
 
 ## Part 2: execute
 
-A **quick win** is on the shortlist, fits in one small commit series that can be reverted alone, and leaves product behavior, public APIs, stored data and dependencies as they are. In `fix` mode only quick wins run. Work on a new branch or worktree, and leave merging and pushing to the user.
+A **quick win** is on the shortlist, fits in one small commit series that can be reverted alone, and leaves product behavior, public APIs, stored data and dependencies as they are. In `quick-wins` mode only quick wins run. Work on a new branch or worktree, and leave merging and pushing to the user.
 
 1. **Evidence before the fix.** Before editing, name the exact artifact that will prove the change worked. Produce it and show it when done.
 2. **Remove the pattern completely.** A new lint or static check comes with every existing violation cleaned up and the rule enforced in CI. Leave no suppression for the next agent to copy. Break the rule once in a scratch copy and see the check fail.
