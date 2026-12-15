@@ -63,6 +63,7 @@ skills/
 | [app-skeleton-fix](skills/app/app-skeleton-fix/SKILL.md) | Measure the loaded UI in its different states, then size every skeleton to it and prove the boxes match |
 | [app-keyboard-fix](skills/app/app-keyboard-fix/SKILL.md) | Walk every screen, menu, modal and form with the keyboard only; fix lost, trapped, skipped and invisible focus with real elements |
 | [app-words-fix](skills/app/app-words-fix/SKILL.md) | Cut taglines, helper text and secondary labels; where a screen needed them, fix the layout instead |
+| [app-slop-fix](skills/app/app-slop-fix/SKILL.md) | Remove the 75% of a UI that is agent slop: name each screen's job, rebuild it from what serves that job, report the measured share removed |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 

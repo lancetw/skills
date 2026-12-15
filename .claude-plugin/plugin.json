@@ -13,6 +13,7 @@
     "./skills/app/app-shift-fix",
     "./skills/app/app-skeleton-fix",
     "./skills/app/app-slim-fix",
+    "./skills/app/app-slop-fix",
     "./skills/app/app-state-fix",
     "./skills/app/app-surface-fix",
     "./skills/app/app-unwaterfall-fix",
