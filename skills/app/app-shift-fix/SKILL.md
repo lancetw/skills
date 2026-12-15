@@ -36,7 +36,8 @@ const OBSERVER = `(() => {
   new PerformanceObserver((list) => {
     for (const e of list.getEntries()) window.__shifts.push({
       at: Math.round(e.startTime), score: +e.value.toFixed(4), afterInput: e.hadRecentInput,
-      moved: e.sources.map((s) => ({ node: name(s.node), dx: Math.round(s.currentRect.x - s.previousRect.x), dy: Math.round(s.currentRect.y - s.previousRect.y) })),
+      moved: e.sources.map(({ node, previousRect: a, currentRect: b }) => ({ node: name(node), // rects are clipped to the viewport and empty outside it
+        move: !b.height ? "left the view" : !a.height ? "entered the view" : `${Math.round(b.x - a.x)}, ${Math.round(b.y - a.y)} px` })),
     });
   }).observe({ type: "layout-shift", buffered: true });
 })()`;
@@ -81,7 +82,7 @@ async function film(page, mp4, action) {
 
 ## Steps
 
-1. **Record the loads.** Film every route at both sizes into `before/` and save its `__shifts`. Then look at the frames: the API misses transforms, moves under 3 px, and content that grows without pushing anything, and it clips distances to the viewport. Film again when `longestGap` is over 500 ms and the jump falls inside it.
+1. **Record the loads.** Film every route at both sizes into `before/` and save its `__shifts`. Then look at the frames: the API misses transforms, moves under 3 px, and content that grows without pushing anything. For a node that left the view, take the distance from `getBoundingClientRect()` before and after. When the jump falls inside a gap between frames, film once more; if it still does, show the frames on either side of it and say so.
    Done when every route × size has a video you looked at and a shift list.
 
 2. **Record the interactions.** With the page settled, note `__shifts.length`, film each main flow, then read the entries after it. `afterInput` only means the shift came within 500 ms of an input, so judge each one: did the user ask for this movement? Check these on every screen that has them:
