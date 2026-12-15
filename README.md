@@ -68,6 +68,7 @@ skills/
 | [app-hindsight-fix](skills/app/app-hindsight-fix/SKILL.md) | Read the last week of bugfixes, find the decisions that would make them impossible, add the guards that are safe today and list the rest |
 | [app-10x-fix](skills/app/app-10x-fix/SKILL.md) | Hunt for the 10x runtime improvement nobody can find, keep only what a benchmark with identical output proves, report the ratio reached |
 | [app-bundle-fix](skills/app/app-bundle-fix/SKILL.md) | Measure gzipped initial JS and LCP on a production build, lazy-load what first paint does not need, prefetch it on hover, show a before/after table |
+| [app-font-fix](skills/app/app-font-fix/SKILL.md) | Cut web fonts to what the site uses, split them into a preloaded core and an on-demand rest, and prove with pixel diffs that nothing looks different |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
