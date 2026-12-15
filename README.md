@@ -62,6 +62,7 @@ skills/
 | [app-shift-fix](skills/app/app-shift-fix/SKILL.md) | Record every layout shift on a slow, uncached load and after interaction; fix the cause, with a before/after video per fix |
 | [app-skeleton-fix](skills/app/app-skeleton-fix/SKILL.md) | Measure the loaded UI in its different states, then size every skeleton to it and prove the boxes match |
 | [app-keyboard-fix](skills/app/app-keyboard-fix/SKILL.md) | Walk every screen, menu, modal and form with the keyboard only; fix lost, trapped, skipped and invisible focus with real elements |
+| [app-words-fix](skills/app/app-words-fix/SKILL.md) | Cut taglines, helper text and secondary labels; where a screen needed them, fix the layout instead |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 

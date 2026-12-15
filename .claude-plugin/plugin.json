@@ -16,6 +16,7 @@
     "./skills/app/app-state-fix",
     "./skills/app/app-surface-fix",
     "./skills/app/app-unwaterfall-fix",
+    "./skills/app/app-words-fix",
     "./skills/bible/bible-bread",
     "./skills/bible/bible-buddy",
     "./skills/bible/bible-buddy-web",
