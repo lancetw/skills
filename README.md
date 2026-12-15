@@ -66,6 +66,7 @@ skills/
 | [app-slop-fix](skills/app/app-slop-fix/SKILL.md) | Remove the 75% of a UI that is agent slop: name each screen's job, rebuild it from what serves that job, report the measured share removed |
 | [app-scale-fix](skills/app/app-scale-fix/SKILL.md) | List the 5 biggest hierarchy and density problems, then rebuild every page on one spacing scale, one type scale and max 5 color tokens |
 | [app-hindsight-fix](skills/app/app-hindsight-fix/SKILL.md) | Read the last week of bugfixes, find the decisions that would make them impossible, add the guards that are safe today and list the rest |
+| [app-10x-fix](skills/app/app-10x-fix/SKILL.md) | Hunt for the 10x runtime improvement nobody can find, keep only what a benchmark with identical output proves, report the ratio reached |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
