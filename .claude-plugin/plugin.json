@@ -4,6 +4,7 @@
   "skills": [
     "./skills/app/app-10x-fix",
     "./skills/app/app-ablation-fix",
+    "./skills/app/app-bundle-fix",
     "./skills/app/app-dare-fix",
     "./skills/app/app-device-fix",
     "./skills/app/app-docker-cache-fix",

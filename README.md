@@ -67,6 +67,7 @@ skills/
 | [app-scale-fix](skills/app/app-scale-fix/SKILL.md) | List the 5 biggest hierarchy and density problems, then rebuild every page on one spacing scale, one type scale and max 5 color tokens |
 | [app-hindsight-fix](skills/app/app-hindsight-fix/SKILL.md) | Read the last week of bugfixes, find the decisions that would make them impossible, add the guards that are safe today and list the rest |
 | [app-10x-fix](skills/app/app-10x-fix/SKILL.md) | Hunt for the 10x runtime improvement nobody can find, keep only what a benchmark with identical output proves, report the ratio reached |
+| [app-bundle-fix](skills/app/app-bundle-fix/SKILL.md) | Measure gzipped initial JS and LCP on a production build, lazy-load what first paint does not need, prefetch it on hover, show a before/after table |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 
