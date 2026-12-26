@@ -6,6 +6,7 @@
     "./skills/3d/3d-showpiece",
     "./skills/app/app-10x-fix",
     "./skills/app/app-ablation-fix",
+    "./skills/app/app-ai-look-fix",
     "./skills/app/app-bundle-fix",
     "./skills/app/app-dare-fix",
     "./skills/app/app-delusional-fix",

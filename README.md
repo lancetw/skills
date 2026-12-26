@@ -65,6 +65,7 @@ skills/
 | [app-skeleton-fix](skills/app/app-skeleton-fix/SKILL.md) | Measure the loaded UI in its different states, then size every skeleton to it and prove the boxes match |
 | [app-keyboard-fix](skills/app/app-keyboard-fix/SKILL.md) | Walk every screen, menu, modal and form with the keyboard only; fix lost, trapped, skipped and invisible focus with real elements |
 | [app-words-fix](skills/app/app-words-fix/SKILL.md) | Cut taglines, helper text and secondary labels; where a screen needed them, fix the layout instead |
+| [app-ai-look-fix](skills/app/app-ai-look-fix/SKILL.md) | Find and fix ten signs that make an app look AI-generated, such as edge stripes, stacked modals, a badge on every row and rows with one tiny link; count each before and after |
 | [app-slop-fix](skills/app/app-slop-fix/SKILL.md) | Remove the 75% of a UI that is agent slop: name each screen's job, rebuild it from what serves that job, report the measured share removed |
 | [app-scale-fix](skills/app/app-scale-fix/SKILL.md) | List the 5 biggest hierarchy and density problems, then rebuild every page on one spacing scale, one type scale and max 5 color tokens |
 | [app-hindsight-fix](skills/app/app-hindsight-fix/SKILL.md) | Read the last week of bugfixes, find the decisions that would make them impossible, add the guards that are safe today and list the rest |
