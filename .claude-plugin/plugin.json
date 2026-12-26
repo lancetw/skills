@@ -3,6 +3,7 @@
   "description": "Taiwan Traditional Chinese (繁體中文) skills for AI coding agents — Bible study, zh-TW knowledge and writing, productivity and dev tools.",
   "skills": [
     "./skills/3d/3d-anime-character",
+    "./skills/3d/3d-chest-physics",
     "./skills/3d/3d-head-fix",
     "./skills/3d/3d-showpiece",
     "./skills/3d/3d-walk-run",
