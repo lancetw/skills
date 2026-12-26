@@ -59,6 +59,7 @@ skills/
 | [app-surface-fix](skills/app/app-surface-fix/SKILL.md) | Find implicit attack surfaces, declare them in one inventory guarded by a test without behavior change, list exposures for review with a local repro |
 | [app-docker-cache-fix](skills/app/app-docker-cache-fix/SKILL.md) | Find what invalidates the Docker build cache, measure which instructions re-run per small change, reorder the safe ones with an equivalent image, list the rest for review |
 | [app-ablation-fix](skills/app/app-ablation-fix/SKILL.md) | Turn agent-facing text into lints, tests and hooks that went red first, delete what restates the code, keep the rest only if a blinded ablation eval shows it helps |
+| [app-test-fix](skills/app/app-test-fix/SKILL.md) | Rewrite one area's tests from a list of what they protect, on lint rules that ban slow and flaky patterns, and keep the rewrite only if it is faster and every planted bug the old tests caught is still caught or explained |
 | [app-slim-fix](skills/app/app-slim-fix/SKILL.md) | Cut lines and branches 2-4x without behavior change: question every abstraction, let strict types and discriminated unions remove branches, lock it with lint rules |
 | [app-unwaterfall-fix](skills/app/app-unwaterfall-fix/SKILL.md) | Make independent awaits on hot paths concurrent, pinned by tests; list unsure or ordering-sensitive ones for review |
 | [app-shift-fix](skills/app/app-shift-fix/SKILL.md) | Record every layout shift on a slow, uncached load and after interaction; fix the cause, with a before/after video per fix |
