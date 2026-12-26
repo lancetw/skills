@@ -98,7 +98,7 @@ All of them hold on every frame, from the measure command:
 - During a change of pace, no knee, ankle or elbow bends further than it does in the walk or the jog.
 - The chest never leans backward, and the head stays close to level.
 - Hips, knees and feet on the right match the left half a cycle later.
-- The action's own frame range, not only the scene's, ends one frame before phase 1, and position and speed carry over the seam. A closing key that repeats the first frame may stay beyond that range.
+- One loop lasts exactly one cycle, no pose plays twice in a row, and position and speed carry over the seam. Scene playback ends one frame before phase 1. A clip that repeats by its own length, such as a Blender NLA strip, needs the closing key that repeats the first frame inside its range. Without it every loop drops a frame. Test two loops the way the clip will be used.
 
 One number to report, not to pass: the largest jump in pelvis height and in each knee during a change of pace, next to the largest in the walk and the jog. The jump is the change in speed from one frame to the next. Look at the worst frame and list it under **Still weak**. Slowing down is where it usually shows.
 
