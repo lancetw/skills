@@ -19,7 +19,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
 
 - **Phase**, not frame numbers: 0 is left foot contact, 0.5 right foot contact, 1 the next left contact. Two steps make one cycle.
 - **Knee** 0° is straight, bending is positive. **Shin** 0° is vertical, positive when the knee is ahead of the ankle. **Foot** 0° is its rest direction, positive toes down. **Ankle** = shin − foot, positive toes up.
-- **Chest lean** is how far the chest is turned from upright, positive forward.
+- **Chest lean** is how far the chest has turned from its own direction when the character stands upright, positive forward. Spine bones often slope even then, so don't read it off a bone.
 - Read angles from joint positions projected on the character's own side plane, never off a render. Hip angle is measured against the pelvis, not the floor.
 
 ## Steps
@@ -75,9 +75,10 @@ Work on a copy. The original file and its actions stay as they are. Everything i
 Change only what the measurements show wrong, and leave every other curve as it was. The worked example is not a target: a sound walk can differ from it.
 
 1. Measure each foot's lowest height on its own first. A body that floats or sinks as a whole hides the other faults.
-2. Compare left and right joint by joint, half a cycle apart: hip, knee, foot, toes, arm. When one joint differs, look for the time shift that makes it match. The sound side is the one whose planted foot stays level and moves at a steady speed.
-3. Fix one fault, measure again, then take the next.
-4. Finish with step 10 and all the checks.
+2. Compare left and right joint by joint, half a cycle apart: hip, knee, foot, toes, arm. Use each joint's angle to its parent, or one late knee makes the foot and toes look wrong too. When one joint differs, look for the time shift that makes it match. The sound side is the one whose planted foot stays level and moves at a steady speed.
+3. Go through trunk, head and arms on their own. A fault that is the same on both sides never shows in that comparison.
+4. Fix one fault, measure again, then take the next.
+5. Finish with step 10 and all the checks.
 
 ## Checks
 
@@ -85,13 +86,13 @@ All of them hold on every frame, from the measure command:
 
 - Thigh and shin keep their length.
 - Each foot is planted in some frames. If it never lands, the slide check has nothing to measure and must fail.
-- A planted sole is within 0.1% of leg length of the floor and never below it. The point in contact slides less than that per frame. Contact moving from heel to toe is not sliding.
+- A planted sole is within 0.1% of leg length of the floor and never below it. The point in contact slides less than that per frame: take the lowest point of one frame and follow it to the next. Contact moving from heel to toe is not sliding.
 - A foot in the air stays clear of the floor until it lands.
 - Walk: one foot is always down, and both are at each contact. Jog: both are off the floor twice per cycle, unless the user wants a shuffle.
 - The knee bends twice per cycle: a small bend just after contact, a large one in the air, and it straightens again between them. Ripples under 2° don't count as bends.
 - In the walk the knee is already bending well before the toes leave the floor. In the jog it is near its straightest there.
 - In the jog the knee's deepest bend comes before the thigh's furthest forward point.
-- Each wrist goes both behind and ahead of the hip on its own side.
+- Each wrist goes both behind and ahead of the hip on its own side, and no part of the hand passes through the body.
 - The pelvis goes down after contact in the jog. In the walk it is lowest around the double support and highest over the standing leg.
 - During a change of pace, the floor speed under the planted foot goes from one gait's to the other's without shooting past it, and two planted feet agree on it to within 1% of leg length per frame. If they don't, spread the blend over more cycles.
 - During a change of pace, no knee, ankle or elbow bends further than it does in the walk or the jog.
