@@ -1,11 +1,11 @@
 ---
-name: app-ai-look-fix
-description: Find and fix ten signs that make an app look AI-generated - colored edge stripes, needless text, stacked modals, slogan copy, leftovers of a first cleanup, a badge on every row, layout shift, rows with one tiny link, screens unlike any real app, and loading states that flash. Counts each sign per screen before and after.
+name: app-ui-polish-fix
+description: Polish an app's interface by fixing ten signs that make it look AI-generated - colored edge stripes, needless text, stacked modals, slogan copy, leftovers of a first cleanup, a badge on every row, layout shift, rows with one tiny link, screens unlike any real app, and loading states that flash. Counts each sign per screen before and after.
 disable-model-invocation: true
 argument-hint: "[URL, routes or component, default: every screen]"
 ---
 
-# App AI Look Fix
+# App UI Polish Fix
 
 Target: `$ARGUMENTS`, or every screen of the running app when empty, starting the project's dev script if nothing is running.
 
@@ -30,8 +30,8 @@ Each **sign** is one named habit that can be counted. It is fixed where it stand
 
 ## Setup
 
-- **Branch**: work on a new one (`wt switch --create refactor/ai-look`, or `git worktree add`), and run the app from it. The branch is the hand-off; don't merge it.
-- **Output dir**: `<session scratchpad>/ai-look/` (no scratchpad means `mktemp -d`), outside the repo.
+- **Branch**: work on a new one (`wt switch --create refactor/ui-polish`, or `git worktree add`), and run the app from it. The branch is the hand-off; don't merge it.
+- **Output dir**: `<session scratchpad>/ui-polish/` (no scratchpad means `mktemp -d`), outside the repo.
 - **Browser**: use ego-browser. Run `ego-browser skill` first and follow its guide. Use one TaskSpace for the whole run: name it with `createTaskSpace("<name>")` in the first script, reopen it with `useTaskSpace("<name>")` in the next ones, and call `await task.finish({ keep: [] })` once, in the last script. Each `ego-browser nodejs` run is a fresh process, so paste the helpers a script uses at its top. Every path in a script is a literal absolute path.
 - **Pages**: in a new TaskSpace, `await page.goto("about:blank")` first, or the new-tab page's own requests count as the app's. Set a width with `page.cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile })`, `mobile` being true below 800 px. Let the data and any late banner land before you measure or shoot. Shoot with `fullPage: true`, and retry a timed-out shot once.
 
