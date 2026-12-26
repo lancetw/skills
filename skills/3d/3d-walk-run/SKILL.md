@@ -65,7 +65,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
 9. **Change of pace.** Match by phase, never by frame number, and stretch the cycle time smoothly. The upper body may start a little earlier than the legs.
    - Start and end the clip at phase 0 of the walk, so it joins the walk loop.
    - The two gaits leave the floor at different phases. Stretch each one so contact meets contact and toe-off meets toe-off, or one gait's standing foot blends with the other's swinging foot.
-   - With the build scripts at hand, blend the inputs of steps 3 to 6 over about two cycles and solve every frame again. Blend how far the foot travels and how long it is down, then divide: blending the two speeds asks the leg to reach too far. When slowing down, a step keeps the shorter contact time it landed with. Where a planted leg still can't reach, lower the pelvis over several frames.
+   - With the build scripts at hand, blend the inputs of steps 3 to 6 over about two cycles and solve every frame again. Blend how far the foot travels and how long it is down, then divide: blending the two speeds asks the leg to reach too far. Where a planted leg still can't reach, lower the pelvis over several frames.
    - With only finished actions, blend the legs and pelvis while the same foot is planted in both. Blended rotations push the sole through the floor, so measure it again and lift the whole pelvis by that depth. This short blend can make the floor speed spike.
 
 10. **Look.** Render the skeleton, then the full character, from front, side and 45° behind. Stop on contact, deepest knee bend and push-off. Watch the loop three times through. A bad shape with correct bones is a weight problem: fix the skin weights and leave the motion alone.
@@ -97,9 +97,9 @@ All of them hold on every frame, from the measure command:
 - During a change of pace, no knee, ankle or elbow bends further than it does in the walk or the jog.
 - The chest never leans backward, and the head stays close to level.
 - Hips, knees and feet on the right match the left half a cycle later.
-- The loop plays up to one frame before phase 1, and position and speed carry over the seam. A closing key that repeats the first frame may stay, outside the range that plays.
+- The action's own frame range, not only the scene's, ends one frame before phase 1, and position and speed carry over the seam. A closing key that repeats the first frame may stay beyond that range.
 
-One number to report, not to pass: the largest jump in pelvis height and in each knee during a change of pace, next to the largest in the walk and the jog. The jump is the change in speed from one frame to the next. About 1.4 times theirs is a good result. Look at the worst frame and list it under **Still weak**.
+One number to report, not to pass: the largest jump in pelvis height and in each knee during a change of pace, next to the largest in the walk and the jog. The jump is the change in speed from one frame to the next. Look at the worst frame and list it under **Still weak**. Slowing down is where it usually shows.
 
 ## Worked example
 
