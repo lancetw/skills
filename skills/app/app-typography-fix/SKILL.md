@@ -30,6 +30,7 @@ const typeset = (page) => page.evaluate(() => {
   const seen = (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   const label = (e) => e.tagName.toLowerCase() + (e.id ? "#" + e.id : "") + [...e.classList].slice(0, 2).map((c) => "." + c).join("");
   const ink = (s, text, lang) => { if ("lang" in ctx) ctx.lang = lang || "inherit"; ctx.font = [s.fontStyle, s.fontWeight, s.fontSize, s.fontFamily].join(" "); return ctx.measureText(text); };
+  const wraps = (rects) => rects.length > 1 && rects.at(-1).top > (rects[0].top + rects[0].bottom) / 2; // one line can give several boxes
   const tree = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = tree.nextNode()); ) {
     let e = n.parentElement;
@@ -50,7 +51,7 @@ const typeset = (page) => page.evaluate(() => {
         line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right);
         if (!i) { line.text += w.segment; line.words += w.isWordLike ? 1 : 0; }
       });
-      if (rects.length > 1 && HAN.test(w.segment) && rects.at(-1).top > rects[0].bottom - 1) split.push(w.segment);
+      if (HAN.test(w.segment) && wraps(rects) && !range.cloneContents().querySelector("br")) split.push(w.segment);
       if (!w.segment.trim() && lines.length) lines.at(-1).text += " ";
     }
     const text = full.replace(/[ \t\r\n]+/g, " ").trim(), s = getComputedStyle(e);
@@ -85,7 +86,7 @@ const typeset = (page) => page.evaluate(() => {
     if (e.matches("td,td *") && /^[\d\s.,:%$€£¥+−-]*\d[\d\s.,:%$€£¥+−-]*$/.test(text) && !/tabular/.test(s.fontVariantNumeric) && !/tnum/.test(s.fontFeatureSettings) && Math.abs(ink(s, "1111").width - ink(s, "0000").width) > 0.5) add("digits", "proportional in a column");
     for (const c of e.querySelectorAll("code,kbd,samp")) {
       if (!seen(c) || getComputedStyle(c).display !== "inline" || !blocks.get(e).some((t) => !c.contains(t))) continue;
-      if (c.getClientRects().length > 1 && c.textContent.length < 20) add("split word", c.textContent);
+      if (wraps([...c.getClientRects()]) && c.textContent.length < 20) add("split word", c.textContent);
       const a = getComputedStyle(c), b = getComputedStyle(c.parentElement), az = "abcdefghijklmnopqrstuvwxyz";
       const ratio = Math.sqrt((ink(a, "x").actualBoundingBoxAscent / ink(b, "x").actualBoundingBoxAscent) * (ink(a, az).width / ink(b, az).width));
       if (ratio > 1.03) add("inline code", c.textContent.slice(0, 20) + " looks " + ratio.toFixed(2) + "x the text");
