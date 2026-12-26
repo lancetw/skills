@@ -15,6 +15,7 @@
     "./skills/app/app-font-fix",
     "./skills/app/app-fresh-fix",
     "./skills/app/app-game-state-fix",
+    "./skills/app/app-geometry-fix",
     "./skills/app/app-hindsight-fix",
     "./skills/app/app-keyboard-fix",
     "./skills/app/app-scale-fix",
