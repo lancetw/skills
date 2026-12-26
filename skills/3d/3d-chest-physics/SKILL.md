@@ -9,7 +9,7 @@ argument-hint: "<rigged character file> [none | bikini | bra | sports] [bake | r
 
 Arguments: `$ARGUMENTS`. A rigged character with a body animation is required. Ask for it if it is missing. Work on a copy.
 
-**Adult characters only.** If the character is, or looks, under 18, stop and say so. Keep the character dressed and the movement true to life. This is for ordinary motion in games, film and avatars.
+**Adult characters only.** If the character is, or looks, under 18, stop and say so. Keep the movement true to life. This is for ordinary motion in games, film and avatars.
 
 Adapted from the finite element series by @ru__ru__ru__ru, parts 1 to 8 and two extras: <https://x.com/ru__ru__ru__ru/status/2136423224183607426> (part 6, the strap that slips) and <https://x.com/ru__ru__ru__ru/status/2136700125196230899> (part 8, which corrects the numbers of parts 3 to 6). The series stops before the avatar. The travel figures and findings are the author's. The spring, its damping and the steps below were worked out from them for this skill.
 
