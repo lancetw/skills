@@ -19,6 +19,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
 
 - **Phase**, not frame numbers: 0 is left foot contact, 0.5 right foot contact, 1 the next left contact. Two steps make one cycle.
 - **Knee** 0° is straight, bending is positive. **Shin** 0° is vertical, positive when the knee is ahead of the ankle. **Foot** 0° is its rest direction, positive toes down. **Ankle** = shin − foot, positive toes up.
+- **Chest lean** is how far the chest is turned from upright, positive forward.
 - Read angles from joint positions projected on the character's own side plane, never off a render. Hip angle is measured against the pelvis, not the floor.
 
 ## Steps
@@ -28,7 +29,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
    - The pelvis moves and turns about the midpoint between the two hip centers. The root bone is often somewhere else: work out its position from that midpoint.
    - The sole is the lowest visible surface of the shoe or foot mesh after deformation, not a bone. Pick its points by where they sit in the rest pose, without hidden helper geometry. Raw skin weights may not add up to 1, so a weight threshold can lose the whole heel: the set must be as long as the foot. Read the evaluated mesh, because stored vertices ignore shape keys.
    - The rest pose is not neutral. Arms may be spread or bent and fingers splayed. Measure every angle from the conventions above, never from rest.
-   - Test the skin under the foot before any tuning: heel up 50° with the toes flat, left and right. If the toes lift or the heel lags, the toe bone or the shin holds the wrong share of it. Fix the weights in the copy and say so in the report, or count the shin in when you compute the sole.
+   - Test the skin under the foot before any tuning: heel up 50° with the toes flat, left and right, compared in mm. If the toes lift or sink, the heel lags, or the two sides differ, the toe bone or the shin holds the wrong share of it. Fix the weights in the copy and say so in the report, or count the shin in when you compute the sole.
 
    Done when a test pose proves each sign: chest lean moves the head forward, knee bend moves the heel back, elbow bend brings the hand forward, finger curl brings the tips to the palm, left is the character's left. Thigh and shin lengths are written down.
 
@@ -49,6 +50,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
    That is the hip above the ankle. Take off the tilt of the pelvis to get its center. Then solve the knee with two-bone IK, bending in the plane the foot points along.
    - In a walk, the front leg sets the height from the moment it lands. Ease toward its height just before contact, and let the rear knee bend as much as it has to. Handing over later, while both feet are down, leaves the front leg too short to reach the floor.
    - In flight no foot sets the height, and the pelvis falls freely: it rises *g·t²/8* above the line from takeoff to landing, with *t* the time in the air. Turn floor contact off, or the flight disappears.
+   - Work the height out on every frame from a smooth knee curve. Height set at a few phases puts kinks in the knee.
    - *d* close to *a + b* makes the knee snap. Lower the pelvis or shorten the step.
 
 5. **Leg in the air.** Drive it from the hip with two curves: knee bend, and the direction of the line from hip to ankle. Give each about four points per swing, and start and end them with the value and the speed the planted foot has there. Then raise the ankle wherever the sole would still touch. A toe that scrapes reads as a planted foot and spoils every other number.
@@ -62,6 +64,7 @@ Work on a copy. The original file and its actions stay as they are. Everything i
 
 9. **Change of pace.** Match by phase, never by frame number, and stretch the cycle time smoothly. The upper body may start a little earlier than the legs.
    - Start and end the clip at phase 0 of the walk, so it joins the walk loop.
+   - The two gaits leave the floor at different phases. Stretch each one so contact meets contact and toe-off meets toe-off, or one gait's standing foot blends with the other's swinging foot.
    - With the build scripts at hand, blend the inputs of steps 3 to 6 over about two cycles and solve every frame again. Blend how far the foot travels and how long it is down, then divide: blending the two speeds asks the leg to reach too far. When slowing down, a step keeps the shorter contact time it landed with. Where a planted leg still can't reach, lower the pelvis over several frames.
    - With only finished actions, blend the legs and pelvis while the same foot is planted in both. Blended rotations push the sole through the floor, so measure it again and lift the whole pelvis by that depth. This short blend can make the floor speed spike.
 
@@ -91,10 +94,12 @@ All of them hold on every frame, from the measure command:
 - Each wrist goes both behind and ahead of the hip on its own side.
 - The pelvis goes down after contact in the jog. In the walk it is lowest around the double support and highest over the standing leg.
 - During a change of pace, the floor speed under the planted foot goes from one gait's to the other's without shooting past it, and two planted feet agree on it to within 1% of leg length per frame. If they don't, spread the blend over more cycles.
-- During a change of pace, pelvis height and both knees jump no more than they do in the walk and the jog. The jump is the change in speed from one frame to the next.
+- During a change of pace, no knee, ankle or elbow bends further than it does in the walk or the jog.
 - The chest never leans backward, and the head stays close to level.
 - Hips, knees and feet on the right match the left half a cycle later.
 - The loop plays up to one frame before phase 1, and position and speed carry over the seam. A closing key that repeats the first frame may stay, outside the range that plays.
+
+One number to report, not to pass: the largest jump in pelvis height and in each knee during a change of pace, next to the largest in the walk and the jog. The jump is the change in speed from one frame to the next. About 1.4 times theirs is a good result. Look at the worst frame and list it under **Still weak**.
 
 ## Worked example
 
@@ -104,7 +109,7 @@ One stylized character, leg length 763 mm, 30 fps. A starting point to scale and
 |---|---|---|
 | Knee by phase | 0: 5°, .13: 17°, .38: 4°, .5: 14°, .59: 44°, .72: 63° | 0: 19°, .15: 45°, .35: 26°, .65: 99°, .85: 32° |
 | Hip by phase (+ forward) | 0: 23°, .47: −15°, .81: 26° | .35: −12°, .75: 41° |
-| Foot by phase (+ toes down) | 0: −17°, .10 to .33: 0°, .47: 7°, .59: 54°, .78: 24°, .88: −10° | 0: −6°, .08: 0°, .15: 2°, .24: 14°, .35: 49°, .5: 85°, .75: 32°, .86: −5° |
+| Foot by phase (+ toes down) | 0: −17°, .10 to .33: 0°, .47: 7°, .59: 54°, .69: 49°, .78: 24°, .88: −10° | 0: −6°, .08: 0°, .15: 2°, .24: 14°, .35: 49°, .5: 85°, .75: 32°, .86: −5° |
 | Toes bend back | 85% of the foot angle past 4° | same |
 | Last floor contact | .59 | .35 |
 | Ankle ahead of pelvis at contact | 270 mm | 200 mm |
