@@ -12,7 +12,7 @@ skills/
 ├── knowledge/      # zh-TW learning docs, requirements docs, writing, planning unknowns
 ├── productivity/   # Daily tools: Markdown to HTML, translation, weather, preview links, verify skills
 ├── app/            # app-*-fix sweeps: find, fix what is proven safe, list the rest
-├── 3d/             # 3D work: make a scene, game or video; model an anime character; fix a mesh against reference video
+├── 3d/             # 3D work: make a scene, game or video; model an anime character; animate a walk and jog; fix a mesh against reference video
 └── matt/           # Workflows built on Matt Pocock's skills
 ```
 
@@ -86,6 +86,7 @@ skills/
 | [3d-anime-character](skills/3d/3d-anime-character/SKILL.md) | Model an anime character in locked passes (proportions, face, hair clumps, outfit pieces), comparing the outline from fixed cameras after each one |
 | [3d-head-fix](skills/3d/3d-head-fix/SKILL.md) | Fix the shape of a 3D head model using a video of that head turning 360°, keeping only changes that held-out frames prove better |
 | [3d-showpiece](skills/3d/3d-showpiece/SKILL.md) | Make a 3D game, scene or video in one long unattended run: references first, a rough version end to end, then rounds of looking at its own frames and fixing the worst, with a fresh critic before the last pass |
+| [3d-walk-run](skills/3d/3d-walk-run/SKILL.md) | Give a rigged 3D character a walk, a jog and the change between them: plant the feet first, solve the pelvis and knees from them, and check every frame by joint coordinates |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
 

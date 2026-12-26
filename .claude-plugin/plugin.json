@@ -5,6 +5,7 @@
     "./skills/3d/3d-anime-character",
     "./skills/3d/3d-head-fix",
     "./skills/3d/3d-showpiece",
+    "./skills/3d/3d-walk-run",
     "./skills/app/app-10x-fix",
     "./skills/app/app-ablation-fix",
     "./skills/app/app-bundle-fix",
