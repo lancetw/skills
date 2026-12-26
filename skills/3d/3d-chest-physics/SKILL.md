@@ -17,7 +17,7 @@ Adapted from the finite element series by @ru__ru__ru__ru, parts 1 to 8 and two 
 
 ## Targets
 
-Tip travel up and down, peak to peak, relative to the ribcage. One adult body, about 740 mL per side, whose torso moves 78 mm up and down at 2.7 steps a second in the run. A smaller chest travels less: `judge` prints the run figure for your volume.
+Tip travel up and down, peak to peak, relative to the ribcage. One adult body, about 740 mL per side, whose torso moves 78 mm up and down at 2.7 steps a second in the run. A smaller chest travels less: `judge` prints the run figure for your volume. The spring is fitted to the run. The walk column is only the source's figures, and the spring gives roughly 10 to 17 mm there.
 
 | Preset | Run, 10 km/h | Walk, 5 km/h | Hem moves with it |
 |---|---|---|---|
@@ -47,16 +47,18 @@ Tip travel up and down, peak to peak, relative to the ribcage. One adult body, a
 3. **Move it.** Pick one:
    - **Bake**, for film and fixed animations: `sway.py bake track.csv --garment bra [--ml 740] [--loop]`, then key the offsets on the sway bone, converted to its local axes.
    - **Realtime, own script**: port the loop in `bake`, one spring per axis, at a fixed step.
-   - **Realtime, the engine's spring bones** (VRM, PhysBones, SpringBoneSimulator3D and the like): their knobs have no unit in common, so tune by response. Move the ribcage bone along `sway.py bench`, record the tip, export the track from the rig as in step 2 (not the bench file itself), and change the knobs until `sway.py judge` passes. Stiffness sets the frequency, drag the damping.
-     - Tune at the rate the game runs its springs, and lock that rate. In Godot 4.7, one setting gave 51 mm at 60 fps, 114 mm at 30 and 22 mm at 120.
+   - **Realtime, the engine's spring bones** (VRM, PhysBones, SpringBoneSimulator3D and the like): their knobs have no unit in common, so tune by response: run the bench below and change the knobs until it passes. Stiffness sets the frequency, drag the damping.
+     - Tune at the rate the game runs its springs, and lock that rate. In Godot 4.7, a setting that passed gave more than twice the travel at half the frame rate, and less than half at double.
      - One stiffness for all directions fits the supported presets. `none` needs a spring per axis.
+
+   **Bench**, for every route: put the character upright without its animation and move the ribcage bone along `sway.py bench`, reading px, py, pz as metres to the character's left, forward and up, whatever the scene's axes. Export that motion as a track, as in step 2. For a bake, bake that track without `--loop` and key it. Then record the tip and run `sway.py judge track.csv tip.csv --garment bra`, with the same `--ml`. The track is the one from the rig, not the bench file.
 
    Done when `judge` passes for every frame rate you ship.
 
-4. **Garment.** Cups or cloth over the chest follow the sway bone with the same weights as the skin below. The hem, band or lower string gets the share in the table, and the straps fade from the cup's movement to none at the shoulder or neck. With a string top the slipping lower string matters most: in the source, holding it still cut the travel left from 63% of unsupported to 44%. Loose clothes on top follow less, or run as cloth.
-   Done when nothing pokes through at the highest, lowest and widest frames.
+4. **Garment.** Cups or cloth over the chest follow the sway bone with the same weights as the skin below. The hem, band or lower string gets at least the share in the table, also where the skin under it has faded to zero, and the straps fade from the cup's movement to none at the shoulder or neck. With a string top the slipping lower string matters most: in the source, holding it still cut the travel left from 63% of unsupported to 44%. Loose clothes on top follow less, or run as cloth.
+   Done when no skin vertex lies outside the garment on any frame of the animation, counted by script.
 
-5. **Measure.** Read the tip vertex from the deformed mesh, not from the bone, and run `sway.py measure track.csv tip.csv`. It subtracts the ribcage's own movement, which world-space numbers would include.
+5. **Measure.** Read the tip vertex, the same one the track was made from, from the deformed mesh and not from the bone, and run `sway.py measure track.csv tip.csv`. It subtracts the ribcage's own movement, which world-space numbers would include.
 
 6. **Look.** Render at real speed from the front and the side, then at quarter speed to find faults. Real speed decides.
 
@@ -66,8 +68,7 @@ Tip travel up and down, peak to peak, relative to the ribcage. One adult body, a
 - Standing still, the tip rests where it was modelled. Look at this yourself: `judge` ignores a constant offset, so it can't see a chest that sags twice.
 - Real animation: up-down travel is near `judge`'s run figure times (this ribcage's travel / 78 mm) at a similar step rate. Slower steps give much less.
 - The tip reaches its lowest point just after the ribcage does, by roughly 10 to 35 ms in a run, to within one frame. Half a step late means the spring is too soft.
-- Up-down repeats every step, sideways mainly every stride (two steps). From the front, one stride of the run draws a leaning V. Sideways near 1 in likeness to up-down means one curve is driving both.
-- In the source's run, sideways travel was nearly as large as up-down. If yours is far smaller, the ribcage hardly moves sideways or turns: fix that in the body animation and leave the spring alone.
+- Up-down repeats every step, sideways mainly every stride (two steps). Sideways near 1 in likeness to up-down means one curve is driving both.
 - A loop closes in position and speed. Left and right each follow their own track.
 - When the body stops, the chest swings once or twice more and is still within a second.
 
@@ -86,5 +87,5 @@ Tip travel up and down, peak to peak, relative to the ribcage. One adult body, a
 - **The result** first: the file, and a video at real speed.
 - The preset and volume used, and the checks as a table with the target next to each number.
 - **Still weak**: what an animator would point at, worst first.
-- **Not covered**: the figures come from one adult body, and the change with size is extrapolated. The source gives no forward frequency, so it is set equal to up-down. The spring is linear while real tissue stiffens, so past about 1.5 times the run's travel (jumps, falls) ease the offset into a limit and say that you did.
+- **Not covered**: sideways travel comes out too small. In the source's run it was nearly as large as up-down (74 mm against 85 unsupported, drawing a leaning V from the front), while this spring gave 20 against 88 in a trial. Its sideways frequency is right, its size is not, so say so and leave the body animation alone. The figures come from one adult body, and the change with size is extrapolated. The source gives no forward frequency, so it is set equal to up-down. The spring is linear while real tissue stiffens, so past about 1.5 times the run's travel (jumps, falls) ease the offset into a limit and say that you did.
 - The commands to bake and measure again.
