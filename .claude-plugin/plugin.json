@@ -24,6 +24,7 @@
     "./skills/app/app-slop-fix",
     "./skills/app/app-state-fix",
     "./skills/app/app-surface-fix",
+    "./skills/app/app-typography-fix",
     "./skills/app/app-unwaterfall-fix",
     "./skills/app/app-verifiable-fix",
     "./skills/app/app-words-fix",
