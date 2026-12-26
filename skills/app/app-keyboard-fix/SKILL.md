@@ -16,7 +16,7 @@ Adapted from @MohakBajaj5: <https://x.com/MohakBajaj5/status/2130587888920490099
 ## Setup
 
 - **Output dir**: `<session scratchpad>/keyboard/` (no scratchpad means `mktemp -d`), outside the repo.
-- **Browser**: use ego-browser. Run `ego-browser skill` first and follow its guide. Use one TaskSpace for the whole run: print `task.spaceId` in the first script, reopen it with `taskSpace(<id>)` in the next ones, and call `await task.finish({ keep: [] })` once, in the last script. Each `ego-browser nodejs` run is a fresh process, so paste the helpers a script uses at its top. Every path in a script is a literal absolute path.
+- **Browser**: use ego-browser. Run `ego-browser skill` first and follow its guide. Use one TaskSpace for the whole run: name it with `createTaskSpace("<name>")` in the first script, reopen it with `useTaskSpace("<name>")` in the next ones, and call `await task.finish({ keep: [] })` once, in the last script. Each `ego-browser nodejs` run is a fresh process, so paste the helpers a script uses at its top. Every path in a script is a literal absolute path.
 - **Pages**: in a new TaskSpace, `await page.goto("about:blank")` first, or the new-tab page's own requests count as the app's. Set a width with `page.cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile })`, `mobile` being true below 800 px. Let the data and any late banner land before you measure or shoot. Shoot with `fullPage: true`, and retry a timed-out shot once.
 - **Keyboard only** means `page.keyboard.press()` and `page.keyboard.type()`. `page.click()`, `page.fill()`, `page.focus()` and `page.press()` use the mouse or place focus themselves, so they hide the very bugs this looks for.
 
