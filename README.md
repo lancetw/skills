@@ -34,6 +34,7 @@ skills/
 | [humanizer-zh-tw](skills/knowledge/humanizer-zh-tw/SKILL.md) | Remove AI-generated traces from Chinese text |
 | [know-your-unknowns](skills/knowledge/know-your-unknowns/SKILL.md) | Surface unknowns as interactive HTML artifacts — 11 techniques for before, during, and after implementation |
 | [aim](skills/knowledge/aim/SKILL.md) | Rewrite a task prompt to aim higher in altitude, depth and range — returns the prompt, does not run it |
+| [judgment-calls](skills/knowledge/judgment-calls/SKILL.md) | Build a task while logging every judgment call (the taste and design decisions the prompt left open), then list each with the options passed over and why |
 
 ### Productivity &nbsp;·&nbsp; `skills/productivity/`
 

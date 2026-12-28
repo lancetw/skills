@@ -43,6 +43,7 @@
     "./skills/bible/bible-fact-check",
     "./skills/knowledge/aim",
     "./skills/knowledge/humanizer-zh-tw",
+    "./skills/knowledge/judgment-calls",
     "./skills/knowledge/know-your-unknowns",
     "./skills/knowledge/learn-tw",
     "./skills/knowledge/prd-tw",
