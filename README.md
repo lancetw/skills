@@ -70,7 +70,7 @@ skills/
 | [app-slop-fix](skills/app/app-slop-fix/SKILL.md) | Remove the 75% of a UI that is agent slop: name each screen's job, rebuild it from what serves that job, report the measured share removed |
 | [app-scale-fix](skills/app/app-scale-fix/SKILL.md) | List the 5 biggest hierarchy and density problems, then rebuild every page on one spacing scale, one type scale and max 5 color tokens |
 | [app-hindsight-fix](skills/app/app-hindsight-fix/SKILL.md) | Read the last week of bugfixes, find the decisions that would make them impossible, add the guards that are safe today and list the rest |
-| [app-guardrail-fix](skills/app/app-guardrail-fix/SKILL.md) | Go through every past bug, add the CI checks (types, lint rules, then tests) that go red when it is put back, and score them on recent bugs they were not written from |
+| [app-guardrail-fix](skills/app/app-guardrail-fix/SKILL.md) | Put past bugs back, add the CI checks (types, lint rules, then tests) that go red on them, and score the checks on recent bugs they were not written from |
 | [app-10x-fix](skills/app/app-10x-fix/SKILL.md) | Hunt for the 10x runtime improvement nobody can find, keep only what a benchmark with identical output proves, report the ratio reached |
 | [app-bundle-fix](skills/app/app-bundle-fix/SKILL.md) | Measure gzipped initial JS and LCP on a production build, lazy-load what first paint does not need, prefetch it on hover, show a before/after table |
 | [app-font-fix](skills/app/app-font-fix/SKILL.md) | Cut web fonts to what the site uses, split them into a preloaded core and an on-demand rest, and prove with pixel diffs that nothing looks different |
