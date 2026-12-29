@@ -12,7 +12,7 @@ skills/
 ├── knowledge/      # zh-TW learning docs, requirements docs, writing, planning unknowns
 ├── productivity/   # Daily tools: Markdown to HTML, translation, weather, preview links, verify skills
 ├── app/            # app-*-fix sweeps: find, fix what is proven safe, list the rest
-├── 3d/             # 3D work: make a scene, game or video; model an anime character; animate a walk and jog; add chest physics; fix a mesh against reference video
+├── 3d/             # 3D work: make a scene, game or video; model an anime character; animate a walk and jog; add chest physics; plant a scene; fix a mesh against reference video
 └── matt/           # Workflows built on Matt Pocock's skills
 ```
 

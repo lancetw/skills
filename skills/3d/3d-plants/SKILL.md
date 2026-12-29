@@ -18,6 +18,7 @@ Work on a copy, with scripts, so the planting can be rebuilt after the scene cha
 ## Steps
 
 1. **Site.** Write down the region, the season, which way is north, and who looks after the place and how often. Take them from the user or the scene, else choose and say so in the report. They have to agree with the scene's sun: its height and direction must be possible there in that season. Upkeep changes the look most. A lawn mown every week is nearly one even carpet, so when nothing in the scene says, choose a place cut a few times a year. Then list every ground surface, everything that casts shade or keeps rain off, and every place people go: doors, gates, steps, seats, taps, bins, platforms.
+   If the scene already has scattered plants, render them as the "before", then clear them from the copy, except any the user wants kept.
    Done when every ground surface in the area is on the list.
 
 2. **Four maps.** Measure each one from the scene's geometry, on one shared grid over the ground, fine enough that the narrowest path or eave is several cells wide and a paving joint is at least one:
@@ -50,9 +51,9 @@ Work on a copy, with scripts, so the planting can be rebuilt after the scene cha
 5. **Check.** Count from the finished scene, not from the placement script:
    - Plants whose base stands in an ecotope that doesn't allow them: zero. Then put one on the path on purpose, see the count go up, and remove it.
    - Plants passing through anything solid, paving and furniture included, or with nothing touching the ground, or buried: zero, tested the same way.
-   - Species, height and share of ground hidden, seen from straight above, match each ecotope's row in the table, give or take what leans over from next door. Where they differ, change the plants, not the row.
+   - Species, height and share of ground hidden, seen from straight above, match each ecotope's row in the table, give or take what leans over from next door. Where the count differs, change the plants, not the row.
 
-   These counts can all pass on a dull carpet, so look: from above, from the scene's camera, and from eye height at each kind of border. With the overlay off, the plants alone should show where one ecotope ends and the next begins, and no stretch should look like one stamp repeated. Pick the spot that looks most scattered, ask why that plant grows there, and fix the map or the table row that gave the wrong answer. Moving the plant by hand leaves the rule wrong everywhere else.
+   These counts can all pass on a dull carpet, so look: from above, from the scene's camera, and from eye height at each kind of border. With the overlay off, the plants alone should show where one ecotope ends and the next begins, and no stretch should look like one stamp repeated. Pick the spot that looks most scattered, ask why that plant grows there, and when the reason is wrong, fix the map or the table row that gave it, plant again and count again. Moving the plant by hand leaves the rule wrong everywhere else.
    Done when the counts hold and the worst spot left is a matter of taste. List it under **Still weak**.
 
 ## Report
