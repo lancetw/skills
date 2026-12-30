@@ -11,6 +11,7 @@
     "./skills/3d/3d-head-build",
     "./skills/3d/3d-head-fix",
     "./skills/3d/3d-leaf-light",
+    "./skills/3d/3d-opencv-fix",
     "./skills/3d/3d-plants",
     "./skills/3d/3d-showpiece",
     "./skills/3d/3d-sweater-off",
