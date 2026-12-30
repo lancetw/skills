@@ -5,6 +5,7 @@
 # ///
 """Simulate a garment coming off an animated body, and say how each opening left its limb.
 
+    uv run --script takeoff.py scene.json            only the checks that need no simulation
     uv run --script takeoff.py scene.json out.pc2
 
 scene.json, in metres and seconds, world space, Z up:
@@ -19,7 +20,7 @@ scene.json, in metres and seconds, world space, Z up:
   openings  {name: {vertex: any vertex on that border, relaxed: its length in m when nothing
              pulls on it, limb: the limb it goes around}}
   grabs     [{capsule, from, to, opening (optional: hold only that rim)}, ...]
-  cloth     optional, overrides CLOTH below
+  cloth     optional, overrides the settings at the end of this help
 
 out.pc2 has one sample per frame, with the vertices in the order of verts. Exit 1 when an opening
 is still around a limb at the end or cut through one, or a hand had no cloth within reach.
@@ -42,7 +43,7 @@ CLOTH = {
     "rim_stretch": 1.8,  # the same for the openings, times their relaxed length
     "rim_rows": 4,  # rows of edges that belong to an opening's rib
     "weight": 0.35,  # kg per square metre
-    "friction": 0.3,
+    "friction": 0.2,
     "grip": 60.0,  # N per hand. A hand that needs more falls behind and lets the cloth slide
     "grip_radius": 0.04,
     "thickness": 0.004,
@@ -51,7 +52,6 @@ CLOTH = {
 STEPS_PER_SECOND = 1200
 G = 9.81
 GRASP = 0.06  # a hand further than this from the cloth holds nothing
-BEYOND = 0.12  # how far a limb's path runs on past its tip, to see an opening slide off it
 
 
 # Plain numbers in the loops below: a slice such as x[i] - x[j] makes numba 20 times slower.
@@ -377,11 +377,8 @@ def simulate(garment, ends, r, grabs, fps, cloth):
 
 
 def limb_path(ends, chain):
-    """Down the middle of the limb, from its root to a little past its tip."""
-    points = [p for c in chain for p in ends[c]]
-    last = points[-1] - points[-4]  # a skull's own capsule may lie flat, so not along it
-    points.append(points[-1] + BEYOND * last / np.linalg.norm(last))
-    return np.array(points)
+    """Down the middle of the limb, from its root to its tip."""
+    return np.array([p for c in chain for p in ends[c]])
 
 
 def around(loop, path):
@@ -403,7 +400,7 @@ def exit_point(loops, paths):
     s = np.arange(0, along[-1], 0.004)
     middle = np.stack([np.interp(s, along, path[:, a]) for a in range(3)], 1)
     gap = np.linalg.norm(middle[:, None] - rim, axis=-1).min(1)
-    return along[-2] - s[gap.argmin()] if gap.min() < 0.01 else -math.inf
+    return along[-1] - s[gap.argmin()] if gap.min() < 0.01 else -math.inf
 
 
 def tight_spots(ends, r, names, limbs, thick):
@@ -427,15 +424,17 @@ def tight_spots(ends, r, names, limbs, thick):
             cos = (u * v).sum(1) / np.linalg.norm(u, axis=1) / np.linalg.norm(v, axis=1)
             if cos.max() > math.cos(math.radians(35)):
                 out.append((-1.0, int(cos.argmax()), f"{names[b]} folded onto {names[a]}"))
-    return sorted(out)
+    return sorted(out, key=lambda spot: spot[1])
 
 
 def main():
     p = argparse.ArgumentParser(
-        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        description=__doc__,
+        epilog="cloth settings: " + json.dumps(CLOTH, indent=2),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("scene")
-    p.add_argument("out")
+    p.add_argument("out", nargs="?")
     a = p.parse_args()
     with open(a.scene, encoding="utf-8") as f:
         scene = json.load(f)
@@ -461,6 +460,9 @@ def main():
         room = "" if gap == -1 else f", {1000 * gap:.0f} mm apart"
         print(f"tight at {f / fps:.2f} s: {what}{room}")
 
+    if not a.out:
+        return 0
+
     grabs = []
     for g in scene["grabs"]:
         i = names.index(g["capsule"])
@@ -483,22 +485,24 @@ def main():
                 f" from the hand, fell behind by up to {100 * lag:.0f} cm at {at:.2f} s"
             )
     for name, loop in garment.loops.items():
-        path = np.array([limb_path(now, chains[name]) for now in ends])
-        on = [f for f in range(len(x)) if around(x[f, loop], path[f])]
-        still = [k for k, c in limbs.items() if around(x[-1, loop], limb_path(ends[-1], c)[:-1])]
+        paths = {k: np.array([limb_path(now, c) for now in ends]) for k, c in limbs.items()}
+        on = {k: [f for f in range(len(x)) if around(x[f, loop], p[f])] for k, p in paths.items()}
+        last = {k: frames[-1] for k, frames in on.items() if len(frames) > 0.1 * fps}
+        still = [k for k, f in last.items() if f == len(x) - 1]
         size = np.linalg.norm(x[:, loop] - np.roll(x[:, loop], -1, 1), axis=-1).sum(1)
         relaxed = scene["openings"][name]["relaxed"]
         rim = f"{size.max():.2f} m at its widest, {size[-1]:.2f} at the end, {relaxed:.2f} relaxed"
-        limb, last = scene["openings"][name]["limb"], on[-1]
-        cut = -math.inf
-        if last < len(x) - 1:
-            cut = exit_point(x[last : last + 2, loop], path[last : last + 2])
+        limb = scene["openings"][name]["limb"]
+        end, cut = last.get(limb, 0), -math.inf
+        if limb not in still:
+            cut = exit_point(x[end : end + 2, loop], paths[limb][end : end + 2])
         if cut > 0.03:
-            line = f"cut through {limb} at {last / fps:.2f} s, {100 * cut:.0f} cm short of its tip"
+            line = f"cut through {limb} at {end / fps:.2f} s, {100 * cut:.0f} cm short of its tip"
         elif still:
             line = f"is still around {' and '.join(still)} at the end"
         else:
-            line = f"came off {limb} at {last / fps:.2f} s"
+            times = sorted((f, k) for k, f in last.items())
+            line = "came off " + ", ".join(f"{k} at {f / fps:.2f} s" for f, k in times)
         failed = cut > 0.03 or bool(still)
         bad |= failed
         print(f"{'MISS' if failed else 'ok  '} {name} {line}; {rim}")

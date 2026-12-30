@@ -115,6 +115,18 @@ def test_a_rim_goes_back_to_its_relaxed_length_once_it_is_off(tmp_path):
     assert 0.15 < float(line.split(" at the end")[0].split()[-1]) < 0.19
 
 
+def test_without_an_output_only_the_quick_checks_run(tmp_path):
+    (tmp_path / "scene.json").write_text(json.dumps(scene()), encoding="utf-8")
+    done = subprocess.run(
+        ["uv", "run", "--script", str(SCRIPT), str(tmp_path / "scene.json")],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    assert done.returncode == 0
+    assert "came off" not in done.stdout
+
+
 def test_a_hand_that_reaches_for_nothing_fails(tmp_path):
     data = scene(slip=0.0)
     for ends in data["capsules"][2]["ends"]:

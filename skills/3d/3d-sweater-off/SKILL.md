@@ -11,37 +11,39 @@ Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is mis
 
 Render in the background, so no window covers the user's work: Blender with `-b`.
 
-Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/2137918725504536764>. The author's: elastic rings at the sleeves and collar with a soft, stretchy body (<https://x.com/towa_aidev/status/2138053345235603802>) and a stretch rate per material (<https://x.com/towa_aidev/status/2137938736994566588>), computed offline. @slot_asuna_ai gave the method its name, DRESS, and a list of eight research topics: <https://x.com/slot_asuna_ai/status/2138084196728074616>. Neither published code or numbers. The solver, the order of the moves, the numbers and the checks were worked out for this skill on a test body made of capsules.
+Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/2137918725504536764>. The author's: elastic rings at the sleeves and collar with a soft, stretchy body (<https://x.com/towa_aidev/status/2138053345235603802>) and a stretch rate per material (<https://x.com/towa_aidev/status/2137938736994566588>), computed offline. @slot_asuna_ai gave the method its name, DRESS, and a list of eight research topics: <https://x.com/slot_asuna_ai/status/2138084196728074616>. Neither published code or numbers. The solver, the order of the moves, the numbers and the checks were worked out for this skill on a test body made of capsules and on an adult MakeHuman figure in a T-shirt and trousers.
 
-**The hands decide, the cloth only follows.** A sweater comes off when every opening has passed over the end of what it surrounds: collar and hem over the head, then the hem over both hands, then each cuff over its hand. Material settings change how that looks. A wrong path of the hands makes it impossible.
+**The hands decide, the cloth only follows.** A sweater comes off when every opening has passed over the end of what it surrounds: collar and hem over the head, then each sleeve over its hand and the hem with it. Material settings change how that looks. A wrong path of the hands or a head that comes up too early makes it impossible.
 
-[`scripts/takeoff.py`](scripts/takeoff.py) simulates and checks. `uv run --script takeoff.py --help` describes the scene file. A 14 second take-off with 4,300 vertices takes about 25 seconds on an M4.
+[`scripts/takeoff.py`](scripts/takeoff.py) simulates and checks. `uv run --script takeoff.py --help` describes the scene file and lists the cloth settings. A 14 second take-off with 4,300 vertices takes about 25 seconds on an M4.
 
 ## Steps
 
 1. **Garment.** One layer of quads, edges about 1.5 cm, no thickness, worn by the character on frame 0, with exactly four open borders: collar, hem, two cuffs. Close buttons and zips. Thickness, ribbing and knit pattern go on after the simulation.
-   Give each opening its **relaxed** length, what it measures lying on a table. It is smaller than what it surrounds: the test sweater had 0.40 m at the collar, 0.16 at the cuffs, 0.80 at the hem. Relaxed length × `rim_stretch` has to exceed the girth it must pass, head with hair or closed hand. With a collar of 0.40 m and a head of 0.56, a `rim_stretch` of 1.4 came off and 1.2 got stuck.
+   To model one: build a surface about 1 cm outside the capsules of step 2 in a T pose, on a regular grid, cut it along whole rows of the grid so the borders are clean, then bend it to frame 0. Start with the arms about 45° out, so the armpits have room. Let the hem reach well below the waistband.
+   Give each opening its **relaxed** length, what it measures lying on a table. It is smaller than what it surrounds: the test sweaters had 0.40 m at the collar, 0.16 at the cuffs and 0.80 or 0.95 at the hem. For collar and cuffs, relaxed length × `rim_stretch` has to exceed the girth it must pass, head with hair or closed hand. With a collar of 0.40 m and a head of 0.56, a `rim_stretch` of 1.4 came off and 1.2 got stuck.
 
-2. **Body.** Tapered capsules that follow the bones, wrapped around the character's clothes, hair included: two side by side for the torso, one across the chest, one from neck to shoulder on each side, neck, jaw, skull, upper arm, forearm and hand on each side, hips. A hand is one capsule as thick as the hand squeezed narrow, and its outer end is the grip point.
-   Limbs are chains from the trunk outwards. The head's chain starts below the hem, at the hips, because the hem leaves over the head too.
+2. **Body.** Tapered capsules that follow the bones, wrapped around the character's clothes, hair included: two side by side for the torso, one across the chest, one from neck to shoulder on each side, neck, jaw, skull, upper arm, forearm and hand on each side, hips. A hand is one capsule as thick as the hand squeezed narrow, and its outer end is the grip point. Add thighs, shins and feet when the sweater falls in front of the legs.
+   Limbs are chains from the trunk outwards. The head's chain is hips, neck, skull, and its first capsule starts below the hem, because the hem leaves over the head too. An arm's is neck to shoulder, upper arm, forearm, hand.
    Done when a render with the capsules over the character shows no clothes, skin or hair outside them, except fingers.
 
-3. **Motion.** Animate the arms and head first, without cloth. This order worked:
+3. **Motion.** Animate the arms, trunk and head first, without cloth. Place the grip points, then solve the arms with IK. This order worked:
 
-   | Move | Hands | What comes off |
+   | Move | Hands | Trunk and head |
    |---|---|---|
-   | Reach | out to the side, up past the ears, down behind the neck. Never straight from hip to neck: the forearm folds into the upper arm and breaks out of the sleeve | |
-   | Grab the back of the collar, 8 cm each side of the middle, and lift over the crown | clear of the head by a hand's width, head bowed 25 to 40° | collar |
-   | Pull forward and down in front of the chest | about 40 cm in front of the body | hem, over the head |
-   | Still holding, bring both hands together low in front | wrists at the height of the hips, arms steep | hem, down both arms |
-   | One hand holds the other cuff, that arm pulls back out | the arm moves along its own forearm | first cuff |
-   | Swap | same | second cuff |
-   | Lower the arm and let go | straight down | the sweater falls |
+   | Reach | out to the side, up past the ears, down behind the neck. Never straight from hip to neck: the forearm folds into the upper arm and breaks out of the sleeve | upright |
+   | Grab the back of the collar, 6 to 8 cm each side of the middle, and lift over the crown. The collar comes off the head | clear of the head by a hand's width | start to bow |
+   | Reach as far forward as the arms go, then down on a wide arc. The hem comes off the head | 40 to 55 cm in front of the shoulders, ending at hip height | trunk leaning about 30°, head bowed 40 to 50° more. **Stay down until the hem is over the head**, then straighten |
+   | Still holding, bring both hands together low in front. The hem lies across both upper arms | arms steep | upright |
+   | One hand holds the other cuff, that arm pulls back out. Cuff and hem leave that arm | the arm moves along its own forearm, about 35 cm | |
+   | Swap | same | |
+   | Lower the arm and let go | straight down | |
 
-   Skipping the fourth move is the usual mistake: the sweater turns inside out, the hem stays around both upper arms, and it hangs there forever. Grabbing the front hem and lifting it, with or without a second grip near the collar, never freed the collar in the tests, because the arms are too short to pull that much cloth tight.
-   Allow about 14 seconds. Hands grab when they are at the cloth, within 6 cm.
+   On the human figure, straightening up during the forward pull left the hem behind the neck in four runs and cut it through the head in a fifth. Without the low move, the capsule body kept the hem on its upper arms until they dropped at the very end, or forever at friction 0.3.
+   Grabbing the front hem and lifting it, tried along three paths, never freed the collar: the arms are too short to pull that much cloth tight.
+   Allow 14 to 16 seconds. A hand grabs only what is within 6 cm of its surface.
 
-4. **Simulate.** Export the scene file and run `uv run --script takeoff.py scene.json out.pc2`. Read the output from the top:
+4. **Simulate.** Export the scene file. `uv run --script takeoff.py scene.json` checks the fit and the room between body parts in seconds. Clear those first, then add `out.pc2` to simulate. Read the output from the top:
 
    | Line | Means | Fix |
    |---|---|---|
@@ -49,21 +51,23 @@ Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/213791
    | `tight at …` | two body parts leave no room for cloth between them. A hand that grips the other hand's cuff may touch it. Any other pair can push the cloth through the body | the motion |
    | `MISS grab …` | the hand was too far from the cloth | the motion or the time of the grab |
    | `fell behind by …` over 10 cm | the hand asks for more than the cloth can stretch, so it slid out of the grip | a shorter or slower pull |
-   | `MISS … cut through …` | the limb broke out through the cloth | the `tight` line just before that time |
-   | `MISS … is still around …` | the opening never passed the end | the move in step 3 that frees it, then friction |
+   | `MISS … cut through …` | the limb broke out through the cloth | the `tight` line just before that time. None there: the cloth was pulled too hard, see the next row |
+   | `MISS … is still around` the head | the opening never passed the crown | stay bowed longer and reach further forward, then friction |
+   | `MISS … is still around` an arm | the opening never passed the hand | hands lower and closer together before the cuffs, a longer pull out of the sleeve, then friction |
+   | `cloth inside the body` | up to 16 mm for a few frames in the runs that came off | more than that: the `tight` line near that time |
 
    Fix the first line that is wrong, then run again: everything after it is a consequence.
-   Done when it exits with 0.
+   Done when it exits with 0 and each opening comes off during the move that should free it.
 
-5. **Look.** Load `out.pc2` onto the garment, in Blender with a Mesh Cache modifier on an object without transforms, followed by thickness and smoothing. Render a contact sheet of about 12 moments over the real character, not the capsules, then the video at real speed. Look at the collar passing the face, the elbows, and both hands at the cuffs.
+5. **Look.** Load `out.pc2` onto the garment, in Blender with a Mesh Cache modifier on an object without transforms in a scene that starts at frame 0, followed by thickness and smoothing. Render a contact sheet of about 12 moments over the real character, not the capsules, then the video at real speed. Look at the collar passing the face, the elbows, and both hands at the cuffs.
    Skin or clothes that show through where the capsules were too thin: grow that capsule and run again.
 
 6. **Tune the feel**, one setting at a time under `cloth` in the scene file, and run the checks again after each:
 
    | Setting | Default | Effect in the tests |
    |---|---|---|
-   | `friction` | 0.3 | 0.1: the sleeves fall off on their own before the hands get there. 0.5 and up: the hem gets stuck on the head |
-   | `relaxed`, per opening | | how small the opening springs back. A collar of 0.28 m instead of 0.40 ended at 0.34 instead of 0.43 |
+   | `friction` | 0.2 | 0.1: the sleeves fall off on their own before the hands get there. 0.3: the hem stayed on both arms of the human figure. 0.5 and up: it gets stuck on the head |
+   | `relaxed`, per opening | | how small the opening springs back. A collar of 0.28 m instead of 0.40 ended at 0.34 instead of 0.43, at friction 0.3 |
    | `stretch`, `stiffness` | 1.5, 100 | 1.05 and 800, a woven shirt: still comes off, but the cloth fell 17 cm behind the hands |
    | `grip` | 60 N | 20: the cloth slides 10 cm through the hands, a lazy pull |
 
@@ -71,6 +75,6 @@ Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/213791
 
 - **The result** first: the file, and a video or contact sheet.
 - The output of the last run, with the times at which each opening came off.
-- **Still weak**: what an animator would point at, worst first. Hair under the collar and fingers around the cloth are the usual ones.
-- **Not covered**: real time. The solver stretches further than `stretch` says at the hardest moment, about 2.0 for 1.5 in the tests, so say so when the number matters. Furniture isn't in the simulation, only the body and the floor. Knit that stretches differently along and across is left out, because it made no visible difference to the take-off.
+- **Still weak**: what an animator would point at, worst first. The usual ones: the hem snaps off the head within a few frames, the fingers lie beside the cloth instead of around it, and hair under the collar, which was never tested.
+- **Not covered**: real time. The solver stretches further than `stretch` says at the hardest moment, about 2.0 for 1.5 in the tests, so say so when the number matters. Furniture isn't in the simulation, only the body and the floor. Knit that stretches differently along and across is left out: switching it off hardly moved the moments at which the openings came off.
 - The commands to simulate and render again.
