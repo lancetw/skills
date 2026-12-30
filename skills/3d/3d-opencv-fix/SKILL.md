@@ -9,7 +9,7 @@ argument-hint: "<mesh, .blend or build script> <reference pictures, video or mes
 
 Arguments: `$ARGUMENTS`. A model and at least one reference are required. Ask for whichever is missing. When one of these fits better, say so before starting: `/3d-face-fix` for a face against drawings, `/3d-head-fix` for a head against a 360° video, `/3d-concept-character` to build a character from concept art.
 
-Adapted from @gznnk_: <https://x.com/gznnk_/status/2136648780338618635>, who gave the agent OpenCV and showed the sheets it made for itself, and from the workflow @JamesDa55049936 wrote around that picture: <https://x.com/JamesDa55049936/status/2137798269770076571>. The numbers below come from tests made for this skill, on a head and a jug damaged on purpose in known ways.
+Adapted from @gznnk_: <https://x.com/gznnk_/status/2136648780338618635>, who gave the agent OpenCV and showed the sheets it made for itself, and from the workflow @JamesDa55049936 wrote around that picture: <https://x.com/JamesDa55049936/status/2137798269770076571>. The numbers below come from tests made for this skill, on a head and two jugs damaged on purpose in known ways.
 
 **The script measures, you look at one sheet.** Two renders side by side look alike to an agent long before they match, and every full-size picture you open costs tokens in each later request. Let Python compare the pixels, and open only what it put together.
 
@@ -17,20 +17,22 @@ Work in a new folder beside the model. The original stays as it is, and every ro
 
 ## Steps
 
-1. **Set views aside, before opening any picture.** With four or more references, pick one by file name as **held-out**. Add two angles that no reference shows, one of them under another light. Until step 6 you don't open them, render the model from them or print how well it fits them. Only the camera of the held-out reference is solved, by the same script as the others.
+1. **Set views aside, before opening any picture.** With four or more references, pick one by file name as **held-out**. Add two angles that no reference shows, one of them under another light. Until step 6 you don't open them, render the model from them or print how well it fits them. Only the camera of the held-out reference is solved.
 
-2. **Line up with each reference, once.** Solve the angle, height, shift and scale (or lens and distance) of every reference in one least-squares fit. Export the triangles once and draw them with OpenCV, far to near, one value per part, because a 3D tool is too slow inside a fit. Compare with the same parts cut out of the pictures by hue. Check one drawing against the 3D tool's own mask before trusting it. File names give rough angles, not exact ones. Points you can name in both, such as corners or eye corners, help when there are any.
-   - **Let each separate part shift and turn in the same fit**, by the same amount in every picture. A part in the wrong place otherwise bends the cameras, and what it had to move is your first fault. On a jug this gave a handle 0.161 too low and a lid 0.082 off, where the truth was 0.16 and 0.07. With the parts held still, the squared error left was five times larger and neither showed.
-   - Use quarter-size, blurred masks and sharpen them in two or three passes. Take central differences with a fixed step per value (about 1° or 1% of the model's size): a step relative to a value that starts at 0 never moves it. The jug took 48 seconds.
-   - Pictures from one set share one lens or scale, and usually height and tilt. In perspective, fit the ratio of lens to distance, and try several distances: a fit from one start stayed at the wrong one, and the 5 to 7 px it left at the base looked like a fault in the model. A gap in the same place in every view, where nothing should be wrong, is the camera.
-   - Start each picture from both sides of its rough angle. When quite different angles fit about equally well, as with the front of a round jug, write down the range and don't trust left-right differences smaller than it explains.
+2. **Line up with each reference, once.** Solve the angle, height, shift and scale (or lens and distance) of the working references in one least-squares fit. Export the triangles once and draw them with OpenCV, far to near, one value per part, because a 3D tool is too slow inside a fit. Draw at double size and shrink, or thin parts come out fat, and go on only when each part overlaps the 3D tool's own mask by 0.99 or more. Compare with the same parts cut out of the pictures by hue. Points you can name in both, such as corners or eye corners, help when there are any.
+   - **Let each separate part shift and turn in the same fit**, about its own center and by the same amount in every picture. A part in the wrong place otherwise bends the cameras, and what it had to move is your first fault. On one jug, holding the parts still left five times the squared error and showed neither the low handle nor the shifted lid. On another, the fit gave every shift within 0.003 and the tilt within 0.2°, and the cameras within 1°.
+   - **Hold what the pictures can't tell.** The largest part stays still. Around a round body, a handle that swung sideways looks the same as cameras that all turned, so hold the handle's sideways shift at 0. A round part's spin is held too. Name these in the report as guesses.
+   - Use quarter-size, blurred masks and sharpen them in two or three passes. Take central differences with a fixed step per value (about 1° or 1% of the model's size): a step relative to a value that starts at 0 never moves it. A good start takes about a minute.
+   - Pictures from one set share one lens or scale, and usually height and tilt. In perspective, fit the ratio of lens to distance.
+   - Start from the angles the file names give, at three distances, then with all angles 20° more and 20° less. Wrong fits look believable, with several px left in every view and sometimes absurd distances. The right one shows up from several starts with the same numbers, far below the rest. A gap in the same place in every view, where nothing should be wrong, is the camera and not the model.
+   - Solve the held-out camera last, alone, with everything else locked, so its picture doesn't help place the parts.
    - Then lock the cameras, and put the parts back where they were: moving them is the work of step 5. Scaling or cropping each picture to its own outline hides errors: a model 10% too small scored an overlap of 0.81 with a fixed camera and 0.99 after such a crop.
 
    Done when model and reference outlines are drawn over each working reference and you have looked at them once, on one sheet.
 
 3. **Render and measure commands.** Render the model from every working camera, plus front, 45°, side and back where no reference covers them, in a tool that needs no window. Same light and resolution every time. Per view save the **mask** from the render's alpha, **parts** in flat colors without light or smoothing, **normals**, and **color** on the reference's background.
 
-   Cut the subject, and each part that has its own color, out of the reference and out of the model's color render with the same code. A cut-out sits a pixel or two off the true edge, and this way both are off by the same amount. A second method of cutting doesn't show it: two agreed within 0.03 px while both were 2 px out. Fill slits and specks in every mask, or a few background pixels beside an eye become the worst error. Keep real openings, such as the inside of a handle or the space between arm and body, and measure their edges too.
+   Cut the subject, and each part that has its own color, out of the reference and out of the model's color render with the same code. A cut-out sits a pixel or two off the true edge, and this way both are off by the same amount. A second method of cutting doesn't show it: two agreed within 0.03 px while both were 2 px out. Fill slits and specks in every mask, the seams between joined parts too, or a few background pixels beside an eye become the worst error. Keep real openings, such as the inside of a handle or the space between arm and body, and measure their edges too.
    The **noise floor** of a view is the mean outline distance that step 2 left on the parts that did not have to move, and at least 0.5 px. It applies to mean outline distances only. The worst distance only says where to look.
 
    | Measure | Finds | Blind to |
@@ -66,6 +68,6 @@ Work in a new folder beside the model. The original stays as it is, and every ro
 - Each fault: its size, the repair, and which measure showed it.
 - Per view: mean and worst outline distance and overlap, before → after, beside the noise floor.
 - Rounds kept and undone, and why it stopped.
-- **Guesses**: symmetry, if a repair relied on it, the extent of repairs only one view could see, and surfaces judged by eye.
+- **Guesses**: what step 2 held still, symmetry, if a repair relied on it, the extent of repairs only one view could see, and surfaces judged by eye.
 - **Still weak**: what a modeler would point at, worst first.
 - The commands that render, measure and build the sheet again.
