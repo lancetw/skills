@@ -1,6 +1,6 @@
 ---
 name: 3d-sweater-off
-description: Animate a rigged 3D character taking off a sweater, hoodie or other pullover worn over its clothes, as a cloth simulation with elastic collar, cuffs and hem and hands that grip, pull and let go. Checks by script that every opening really came off over the head or hand instead of cutting through the body. Also repairs a take-off where the cloth clips or gets stuck.
+description: Animate a rigged 3D character taking off a sweater worn over its clothes, as a cloth simulation with elastic collar, cuffs and hem and hands that grip, pull and let go. Checks by script that every opening really came off over the head or hand instead of cutting through the body.
 disable-model-invocation: true
 argument-hint: "<rigged character file> [garment object] [engine or renderer]"
 ---
@@ -21,7 +21,7 @@ Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/213791
 
 1. **Garment.** One layer of quads, edges about 1.5 cm, no thickness, worn by the character on frame 0, with exactly four open borders: collar, hem, two cuffs. Close buttons and zips. Thickness, ribbing and knit pattern go on after the simulation.
    To model one: build a surface about 1 cm outside the capsules of step 2 in a T pose, on a regular grid, cut it along whole rows of the grid so the borders are clean, then bend it to frame 0. Start with the arms about 45° out, so the armpits have room. Let the hem reach well below the waistband.
-   Give each opening its **relaxed** length, what it measures lying on a table. It is smaller than what it surrounds: the test sweaters had 0.40 m at the collar, 0.16 at the cuffs and 0.80 or 0.95 at the hem. For collar and cuffs, relaxed length × `rim_stretch` has to exceed the girth it must pass, head with hair or closed hand. With a collar of 0.40 m and a head of 0.56, a `rim_stretch` of 1.4 came off and 1.2 got stuck.
+   Give each opening its **relaxed** length, what it measures lying on a table. It is smaller than what it surrounds: the test sweaters had 0.40 m at the collar, 0.16 at the cuffs and 0.80 or 0.95 at the hem. Compare each with the girth it has to pass, head with hair or closed hand: the simulation won't refuse a collar that is too small, because a hard pull stretches it past its limit.
 
 2. **Body.** Tapered capsules that follow the bones, wrapped around the character's clothes, hair included: two side by side for the torso, one across the chest, one from neck to shoulder on each side, neck, jaw, skull, upper arm, forearm and hand on each side, hips. A hand is one capsule as thick as the hand squeezed narrow, and its outer end is the grip point. Add thighs, shins and feet when the sweater falls in front of the legs.
    Limbs are chains from the trunk outwards. The head's chain is hips, neck, skull, and its first capsule starts below the hem, because the hem leaves over the head too. An arm's is neck to shoulder, upper arm, forearm, hand.
@@ -53,7 +53,7 @@ Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/213791
    | `fell behind by …` over 10 cm | the hand asks for more than the cloth can stretch, so it slid out of the grip | a shorter or slower pull |
    | `MISS … cut through …` | the limb broke out through the cloth | the `tight` line just before that time. None there: the cloth was pulled too hard, see the next row |
    | `MISS … is still around` the head | the opening never passed the crown | stay bowed longer and reach further forward, then friction |
-   | `MISS … is still around` an arm | the opening never passed the hand | hands lower and closer together before the cuffs, a longer pull out of the sleeve, then friction |
+   | `MISS … is still around` an arm | the opening never passed the hand | hands lower and closer together before the cuffs, then friction |
    | `cloth inside the body` | up to 16 mm for a few frames in the runs that came off | more than that: the `tight` line near that time |
 
    Fix the first line that is wrong, then run again: everything after it is a consequence.
@@ -67,14 +67,15 @@ Adapted from @towa_aidev's sweater clip: <https://x.com/towa_aidev/status/213791
    | Setting | Default | Effect in the tests |
    |---|---|---|
    | `friction` | 0.2 | 0.1: the sleeves fall off on their own before the hands get there. 0.3: the hem stayed on both arms of the human figure. 0.5 and up: it gets stuck on the head |
-   | `relaxed`, per opening | | how small the opening springs back. A collar of 0.28 m instead of 0.40 ended at 0.34 instead of 0.43, at friction 0.3 |
-   | `stretch`, `stiffness` | 1.5, 100 | 1.05 and 800, a woven shirt: still comes off, but the cloth fell 17 cm behind the hands |
-   | `grip` | 60 N | 20: the cloth slides 10 cm through the hands, a lazy pull |
+   | `relaxed`, per opening | | how small the opening springs back. A collar of 0.28 m instead of 0.40 ended at 0.31 instead of 0.45 |
+   | `rim_stretch` | 1.8 | 1.4 still came off. 1.2 failed on both bodies: an arm cut through its cuff, or the hem stayed on an arm |
+   | `stretch`, `stiffness` | 1.5, 100 | 1.05 and 800, a woven shirt: the cloth fell 14 cm behind the hands, and the sleeves slid off before the hands reached the cuffs. Time the motion for it again |
+   | `grip` | 60 N | 20: the cloth slides 11 cm through the hands, a lazy pull |
 
 ## Report
 
 - **The result** first: the file, and a video or contact sheet.
 - The output of the last run, with the times at which each opening came off.
 - **Still weak**: what an animator would point at, worst first. The usual ones: the hem snaps off the head within a few frames, the fingers lie beside the cloth instead of around it, and hair under the collar, which was never tested.
-- **Not covered**: real time. The solver stretches further than `stretch` says at the hardest moment, about 2.0 for 1.5 in the tests, so say so when the number matters. Furniture isn't in the simulation, only the body and the floor. Knit that stretches differently along and across is left out: switching it off hardly moved the moments at which the openings came off.
+- **Not covered**: real time. The solver stretches further than `stretch` says at the hardest moment, about 2.0 for 1.5 in the tests, so say so when the number matters. Furniture isn't in the simulation, only the body and the floor. Knit that stretches differently along and across is left out: in an early version, switching it off hardly moved the moments at which the openings came off.
 - The commands to simulate and render again.
