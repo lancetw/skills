@@ -97,6 +97,7 @@ skills/
 | [3d-leaf-light](skills/3d/3d-leaf-light/SKILL.md) | Light a 3D tree in real time so its leaves shadow each other and let sunlight through, deeper in color the more leaves the light has crossed, then add a few filters measured from reference images |
 | [3d-plants](skills/3d/3d-plants/SKILL.md) | Plant a 3D scene by ecotope: map where sun and rain reach, where roots can hold and where people tread, then let each overlap decide what grows, so every plant and bare spot has a reason |
 | [3d-showpiece](skills/3d/3d-showpiece/SKILL.md) | Make a 3D game, scene or video in one long unattended run: references first, a rough version end to end, then rounds of looking at its own frames and fixing the worst, with a fresh critic before the last pass |
+| [3d-sweater-off](skills/3d/3d-sweater-off/SKILL.md) | Animate a character taking off a sweater worn over its clothes: a cloth simulation with elastic collar, cuffs and hem, hands that grip and let go, and a check that every opening came off over the head or hand instead of through the body |
 | [3d-walk-run](skills/3d/3d-walk-run/SKILL.md) | Give a rigged 3D character a walk, a jog and the change between them: plant the feet first, solve the pelvis and knees from them, and check every frame by joint coordinates |
 
 ### Matt &nbsp;·&nbsp; `skills/matt/`
