@@ -9,6 +9,8 @@ argument-hint: "<scene, project or tree mesh> [engine] [reference images]"
 
 Light: `$ARGUMENTS`. A tree or a scene with trees is required. Ask for it if it is missing. Work on a copy, in the engine the project already uses. Leave the camera, the light's direction and the models as they are.
 
+Render every picture in the background, so no window covers the user's work: Blender with `-b`, Godot on macOS with `-d --embedded --quit-after <frames>` (checked on 4.7), because its `--headless` draws nothing.
+
 Adapted from @dycwjb5992363: <https://x.com/dycwjb5992363/status/2137423387459047570>. The author's: leaves that shadow each other in real time, translucency that follows the strength of the light, a few subtle filters, 4× MSAA (<https://x.com/dycwjb5992363/status/2137496882058563838>), and filters found by having an agent analyze pictures in a style they like (<https://x.com/dycwjb5992363/status/2137427286110716204>). The author has not said which engine it is or how the shader works. The formulas, the density grid, the numbers and the checks were worked out for this skill on test trees in Godot and by measuring the author's clip.
 
 **A shaded leaf is lit by the leaves above it.** Sunlight that passes through a leaf comes out dimmer and deeper in color. A shadow map knows only sun or no sun, so it turns every leaf behind the first one grey or black, and the glow of a backlit crown disappears with it. The missing number is how much foliage the light has crossed.
@@ -37,12 +39,12 @@ Adapted from @dycwjb5992363: <https://x.com/dycwjb5992363/status/213742338745904
    ```
    front     = max(N·L, 0) × shadow
    back      = max(−N·L, 0) × shadow × T
-   scattered = 0.5 × (exp(−τ × (1 − T)) − exp(−τ))
+   scattered = gain × (exp(−τ × (1 − T)) − exp(−τ))
    color     = sun × (leaf × (front + scattered) + back) + leaf × leaf × ambient
    ```
 
    - `back` is the glow of a leaf with the sun behind it. `T` is already its color, so it isn't multiplied by `leaf`: doing both turns the glow dark orange. An engine that multiplies all light by the leaf color needs `back / leaf` here. The glow needs the shadow too. Without it the whole crown glows evenly from below and the shadows between leaves are gone.
-   - `scattered` is light that came through other leaves. **τ** counts the leaves between this leaf and the sun. The term is 0 at the outside, rises, then fades and shifts toward the color that T lets through most.
+   - `scattered` is light that came through other leaves. **τ** counts the leaves between this leaf and the sun. The term is 0 at the outside, rises, then fades and shifts toward the color that T lets through most. Start with a gain of 1.
    - `T` in linear light: (0.70, 0.42, 0.05) for yellow ginkgo. For another leaf, start from its color against the sun.
    - `ambient` is multiplied by the leaf color twice, because inside a crown it has already bounced off a leaf. Once is not enough: blue sky light turns the deepest yellow leaves olive. Switch the engine's own ambient off for the leaves.
 
@@ -53,28 +55,29 @@ Adapted from @dycwjb5992363: <https://x.com/dycwjb5992363/status/213742338745904
    - When the sun and the trees never move, `scattered` can be stored per leaf instead, separately for each tree that is turned differently.
    - No access to the engine's light function: add `scattered` as emission, multiplied by the sun's color and strength, so it dies with the sun.
 
-5. **Match the light, filters off.** Four settings, in this order, each with its own measure:
+5. **Match the light, filters off.** Five settings, in this order, each with its own measure:
 
    | Setting | What it fixes |
    |---|---|
    | Exposure, or the strength of the sun, in linear light | Lit leaves whose red or green is clipped. Clipping turns yellow leaves lemon, and no filter brings the color back. The whole picture gets darker with it, which is expected. |
-   | One factor on τ for the whole crown, from 1 down | Shaded leaves too red and too dark, and a dull brown crown seen from below. On the test trees 1, 0.5 and 0.25 gave shaded hues of 29, 33 and 35°. |
+   | One factor on τ for the whole crown, from 1 down | Shaded leaves too red. On the test trees 1, 0.5 and 0.25 gave shaded hues of 29, 33 and 35°. |
+   | `gain` | Shaded leaves too dark, and a dull crown seen from below. |
    | `T` | A shaded hue the factor can't reach, or a glow in the wrong color. |
-   | `leaf` | Lit leaves that stay too saturated. Raise its weakest channel a little. |
+   | `leaf` | Lit leaves that stay too saturated. Raise its weakest channel a little. Shaded leaves turn slightly redder with it, so check them again. |
 
-   Done when about a tenth of the lit leaf pixels or fewer are clipped and the hues of lit and shaded leaves are in range. The saturation and value of the shaded leaves stay off until black is lifted in step 7.
+   Done when about a tenth of the lit leaf pixels or fewer are clipped and the hues of lit and shaded leaves are in range. The saturation and value of the shaded leaves are only final after black is lifted in step 7.
 
 6. **Wind.** Flutter the leaves in the vertex shader, and make sure the shadow pass runs the same movement. Done when the shadow on the wall or ground moves with the leaves, and its edges don't crawl or flicker when the wind is off and the camera moves.
 
-7. **Filters.** First one tone curve: it rolls off the brightest leaves and lifts black to the measured level. Let the lift fade out quickly above the darks, by each pixel's largest channel. Yellow leaves have almost no blue, so a lift per channel lands on every one of them and turns the shaded hue red. An even lift washes out the sky. Then turn the sky's hue and saturation toward the measured ones.
+7. **Filters.** First one tone curve: it rolls off the brightest leaves and lifts black to the measured level. Let the lift fade out quickly above the darks, by each pixel's largest channel. Yellow leaves have almost no blue, so a lift per channel lands on every one of them and turns the shaded hue red. An even lift washes out the sky. Then turn the sky's hue toward the measured one.
    A small bloom on the brightest leaves and a slight softening of fine detail move none of the measures. Judge them by eye beside a reference, one at a time, and keep one only if you would miss it.
 
-   If the scene has characters, judge the filters with one in the frame. The author found that this saturated look tires the eye (<https://x.com/dycwjb5992363/status/2137546840757383403>) and clashes with anime characters. When it does, lower the saturation of the background and leave the character alone.
+   If the scene has characters, judge the filters with one in the frame. The author agreed with a reader that this saturated look tires the eye (<https://x.com/dycwjb5992363/status/2137546840757383403>) and said it doesn't suit their own characters. If it clashes here too, say so in the report.
    Done when every measure is in range, or the report says which is not and why.
 
 ## Check
 
-Use two views: **front**, the scene's own camera, and **under**, from below the crown toward the sun. Step 1's ranges apply only to a view the references show, which is seldom the one from below. Render in the background, so no window covers the user's work: Blender with `-b`, Godot on macOS with `-d --embedded --quit-after <frames>`, because its `--headless` draws nothing. Pick out leaves and wall with a flat-color pass, not by hue, and count a pixel as changed above 2 of 255. Then break each check on purpose and see the number move.
+Use two views: **front**, the scene's own camera, and **under**, from below the crown toward the sun. Step 1's ranges apply only to a view the references show, which is seldom the one from below. Pick out leaves and wall with a flat-color pass, not by hue, and count a pixel as changed above 2 of 255. Then break each check on purpose and see the number move.
 
 | Check | Must be | Break it by |
 |---|---|---|
@@ -86,7 +89,7 @@ Use two views: **front**, the scene's own camera, and **under**, from below the 
 | Pixels that show wall at both of two moments of wind | some change | leaving wind out of the shadow pass, which gives 0 |
 | Frame time with `scattered` on and off, at the real number of trees | inside the project's budget, or only reported if it has none. If the display caps the frame rate, add copies of the trees until a frame takes longer than the cap | |
 
-The numbers can all pass on a flat crown, so look: single leaves show on the sunny side, from below the glow fades from the rim of the crown inward, and the deepest part is still a leaf color, not brown. Take the spot that looks least like the references, find the step that caused it, fix it there and render again.
+The numbers can all pass on a flat crown, so look: single leaves show on the sunny side, from below the glow fades from the rim of the crown inward, and the deepest part is a dark, warm leaf color, never grey, olive or black. The middle of a dense crown stays dark from below. Take the spot that looks least like the references, find the step that caused it, fix it there and render again.
 Done when the checks hold and the worst spot left is a matter of taste.
 
 ## Report
