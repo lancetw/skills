@@ -29,7 +29,8 @@ DOLL = Matrix(
 
 def load(path):
     if path.suffix.lower() == ".blend":
-        bpy.ops.wm.open_mainfile(filepath=str(path))
+        # a downloaded character may carry scripts
+        bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if path.suffix.lower() == ".fbx":
@@ -498,6 +499,9 @@ def render(char, out, views, tilt, close=None):
     scene.render.engine, scene.render.film_transparent = "BLENDER_WORKBENCH", False
     scene.display.shading.light, scene.display.shading.color_type = "STUDIO", "TEXTURE"
     scene.display.shading.show_cavity = True
+    # the file's own compositor, video strips and line styles could write files, run code or replace the picture
+    scene.render.use_compositing = scene.render.use_sequencer = False
+    scene.render.use_freestyle = False
     scene.world = bpy.data.worlds.new("pose white")
     scene.world.color = (1, 1, 1)
     scene.view_settings.view_transform = "Standard"

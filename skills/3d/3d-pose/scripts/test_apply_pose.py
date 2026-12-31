@@ -45,6 +45,8 @@ mesh = bpy.data.meshes.new("skin"); mesh.from_pydata(verts, [], []); skin = bpy.
 bpy.context.scene.collection.objects.link(skin); skin.parent = rig; skin.modifiers.new("rig", "ARMATURE").object = rig
 for i, name in enumerate(owner):
     (skin.vertex_groups.get(name) or skin.vertex_groups.new(name=name)).add([i], 1, "REPLACE")
+script = bpy.data.texts.new("startup.py"); script.use_module = True
+script.write(f"open({out + '.ran'!r}, 'w').close()")
 bpy.ops.wm.save_as_mainfile(filepath=out)
 """
 
@@ -73,7 +75,7 @@ def random_pose(seed):
     return {"name": "random", "turn": turn, "now": now, "finger": {}, "touches": [], "lowest": 0.3}
 
 
-def run(tmp_path, seed, *shape, script=SCRIPT, names=MAP, more=()):
+def run(tmp_path, seed, *shape, script=SCRIPT, names=MAP, more=(), blender=()):
     char, builder = tmp_path / "char.blend", tmp_path / "build.py"
     builder.write_text(BUILD, encoding="utf-8")
     subprocess.run(
@@ -87,6 +89,7 @@ def run(tmp_path, seed, *shape, script=SCRIPT, names=MAP, more=()):
         [
             BLENDER,
             "-b",
+            *blender,
             "--python-exit-code",
             "1",
             "--python",
@@ -148,3 +151,9 @@ def test_a_shifted_hand_arrives_or_says_how_far_it_missed(tmp_path):
     assert near["shiftMissedCm"] == {"handR": 0.0}
     far = run(tmp_path, 1, "T", "back", "plain", more=["--shift", "handR=0,200,0"])
     assert far["shiftMissedCm"]["handR"] > 50
+
+
+def test_a_script_inside_the_character_file_does_not_run(tmp_path):
+    result = run(tmp_path, 1, "T", "front", "plain", blender=["--enable-autoexec"])
+    assert "worst" in result
+    assert not (tmp_path / "char.blend.ran").exists()
