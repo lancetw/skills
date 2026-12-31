@@ -328,9 +328,9 @@ class Model:
             faces = [p.vertices[:] for p in self.skin.data.polygons if mine[list(p.vertices)].all()]
             self.index = np.unique([i for f in faces for i in f])
             new = {i: k for k, i in enumerate(self.index)}
-            self.faces = [[new[i] for i in f] for f in faces]
+            faces = [[new[i] for i in f] for f in faces]
             joints = Joints(*(self.frame @ p for p in (place(shin.head_local), ankle, ball)))
-            self.shape = Foot(x[self.index], self.faces, joints)
+            self.shape = Foot(x[self.index], faces, joints)
 
     def unmasked(self):
         """Which vertices the Mask modifiers leave, such as a body without its helper geometry."""
@@ -605,7 +605,8 @@ def main(argv):
                     good &= ok or state == "before"
                     if pose in shown:
                         floor = m.shape.ground(pitch, toes) if ground else None
-                        pictures[name].append((f"{pose}, {state}", x, m.faces, floor))
+                        tris = m.shape.tris.tolist()
+                        pictures[name].append((f"{pose}, {state}", x[m.shape.first], tris, floor))
     if a.out:
         bpy.ops.wm.save_as_mainfile(filepath=a.out)
     if a.sheet:

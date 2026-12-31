@@ -15,7 +15,7 @@ Adapted from @LidaMidorin's foot sheet: <https://x.com/LidaMidorin/status/213855
 
 **Bones alone can't make this shape.** Skin that follows two bones by weights cuts the corner when they bend: the leg pinches above the heel, the top of the foot swells, and the toes curl off the floor or sink into it. So the skin is solved like flesh: every patch may turn but not stretch, struts through the foot keep its thickness, and skin far from a joint follows its bone. The result is stored as shape keys. Bones, weights and the rest shape stay as they are.
 
-[`scripts/tiptoe.py`](scripts/tiptoe.py) does all of it inside Blender, tested in 5.3. Two feet of 1,160 vertices each take about 5 seconds on an M4. `--sheet x.png` writes one sheet per foot, `x_foot.L.png` and so on.
+[`scripts/tiptoe.py`](scripts/tiptoe.py) does all of it inside Blender, tested in 5.3. Two feet of 1,160 vertices each take 5 to 10 seconds on an M4. `--sheet x.png` writes one sheet per foot, `x_foot.L.png` and so on.
 
 ```
 blender -b model.blend -P tiptoe.py -- check --foot foot.L foot.R --sheet before.png
@@ -27,7 +27,7 @@ blender -b model.blend -P tiptoe.py -- fix --foot foot.L foot.R --out fixed.blen
 1. **Prepare the copy.** Import a GLB or FBX into Blender first and save it. Then find for each side the **foot bone**: it runs from ankle to ball, its parent is the shin, and at least one child moves the toes. Several toe bones are fine.
    - No toe bone: add one from the ball to the tip of the toes and give it weights first. The skin can't bend at the ball without it.
    - The rest pose stands flat and barefoot, heel and toes on the floor. A foot modeled for high heels, or in a shoe, is refused or measured wrong. Stop and tell the user.
-   - One foot has at most about 5,000 vertices. At 4,600 the skin came out smooth, at 18,500 it wrinkled like cloth while every number passed, and the script warns. Fix the mesh from before it was subdivided.
+   - One foot has at most about 5,000 vertices. At 4,600 the top of the foot showed faint creases, at 18,500 it wrinkled like cloth while every number passed. The script warns above 6,000. Fix the mesh from before it was subdivided.
    - Other fixes that change weights or the mesh come before this one, because the keys only fit the weights they were solved for.
 
 2. **Check.** Run `check`. It turns the ankle and the toes itself, ignoring clips and constraints, and prints one line per pose. Look at the sheet too. If nothing misses and the sheet looks right, say so and stop.
@@ -41,7 +41,7 @@ blender -b model.blend -P tiptoe.py -- fix --foot foot.L foot.R --out fixed.blen
 
    The limits were set between the test feet that looked wrong and the same feet fixed. They aren't anatomy. The floor here moves with the foot, so these numbers say nothing about the floor of a clip.
 
-3. **Fix.** Run `fix` with the same bones. It makes five keys per foot, `tiptoe <foot> ankle 30`, `60` and `75`, and `toes 30` and `60`, each with a driver, so they follow any clip or constraint that turns the bones. Running it again replaces them.
+3. **Fix.** Run `fix` with the same bones. It makes five keys per foot, `tiptoe <foot> ankle 30`, `60` and `75`, and `toes 30` and `60`, each with a driver, so they follow a clip, a Copy Rotation or an IK chain that turns the bones. Running it again replaces them.
    Leave `--limit`, the furthest the foot points, at 75° unless this character points further. It has to be over 60. The 75 was read off the author's picture. Beyond it the last key stays on.
    Done when it exits with 0.
 
@@ -59,7 +59,7 @@ blender -b model.blend -P tiptoe.py -- fix --foot foot.L foot.R --out fixed.blen
 5. **Export.** Drivers don't leave Blender. What leaves is the keys, and their values baked into each clip.
    - glTF doesn't know a Mask modifier. A MakeHuman body came out with its hidden helper shapes in view and 22 body keys on top of the 10 for the feet. In a copy for export, delete the vertices the Mask hides and bake the other keys into the base shape.
    - glTF: export with shape keys, shape key animation and forced sampling on. FBX: with animation baked. Both came back with 0.0 mm of difference in five poses. glTF keeps four bones per vertex unless told otherwise, which alone moved one test foot by 3.7 mm. Blender brings an FBX back one frame late, so compare it one frame later.
-   - Clips the engine gets from elsewhere, or IK in the engine, don't have the values. Set them in code from the angle, after animation and IK: each key rises in a straight line from the angle before it to its own, and falls again to the next one. The last one stays at 1.
+   - Clips the engine gets from elsewhere, or IK in the engine, don't have the values. Set them in code from the angle, after animation and IK: each key rises in a straight line from the angle before it to its own, and falls again to the next one. The last one stays at 1. The driver of each key in the .blend holds the bone, its own axis, the sign and the angles in radians: the turn is the twist about that one axis, against the shin for the ankle and against the foot for the toes.
    - Five keys per foot count against the engine's limit for morph targets.
 
    Load the exported file again and look at the whole body and the pose there. If the project's engine can't be run, say so.
@@ -70,7 +70,7 @@ Break each one on purpose once and see it fail.
 
 | Check | Must be | Break it by |
 |---|---|---|
-| `check` on the saved file, both feet | exits with 0 | muting the driver of `ankle 60` with its key at 0. The two keys at 30 are too small for the check to miss |
+| `check` on the saved file, both feet | exits with 0 | muting the driver of `ankle 60` with its key at 0. Not one at 30: without it the check still passed |
 | Rest pose, before and after | no vertex moves | muting the driver of `ankle 60` and setting its key to 1 |
 | Every clip in the exported file, at the frame where the heel is highest | the same key values and foot skin as in Blender, and no mesh that Blender hides | exporting without shape key animation |
 

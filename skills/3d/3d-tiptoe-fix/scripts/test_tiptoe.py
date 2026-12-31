@@ -213,6 +213,19 @@ def test_in_blender_the_saved_file_passes_and_its_keys_follow_the_bones(tmp_path
     )
     assert fixed.returncode == 0, fixed.stdout + fixed.stderr
     assert (tmp_path / "sheet_foot.png").exists()
-    again = blender(tmp_path / "out.blend", "-P", script, "--", "check", "--foot", "foot")
-    assert again.returncode == 0, again.stdout + again.stderr
-    assert "MISS" not in again.stdout
+    twice = blender(
+        tmp_path / "out.blend",
+        "-P",
+        script,
+        "--",
+        "fix",
+        "--foot",
+        "foot",
+        "--out",
+        tmp_path / "twice.blend",
+    )
+    assert twice.returncode == 0, twice.stdout + twice.stderr
+    for file in ("out.blend", "twice.blend"):
+        again = blender(tmp_path / file, "-P", script, "--", "check", "--foot", "foot")
+        assert again.returncode == 0, again.stdout + again.stderr
+        assert "MISS" not in again.stdout
