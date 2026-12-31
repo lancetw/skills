@@ -7,7 +7,7 @@ argument-hint: "<rigged character file> <the move, or the clip to repair> [what 
 
 # 3D Sport Motion
 
-Arguments: `$ARGUMENTS`. A rigged character and a move, or a clip to repair, are required. Ask for what is missing. If they are installed, use `3d-walk-run` for a plain walk or jog, and `3d-foot-fix` for a captured clip whose only fault is its feet.
+Arguments: `$ARGUMENTS`. A rigged character and a move, or a clip to repair, are required. Ask for what is missing. If they are installed, use `3d-pose` for one still pose, `3d-walk-run` for a plain walk or jog, and `3d-foot-fix` for a captured clip whose only fault is its feet.
 
 Work on a copy, in the tool the project already uses. Existing clips stay in the file, untouched, next to the new one. The mesh, its weights and the bones stay as they are: a fault that sits there goes to the user. Everything is scripts: one command that builds, one that measures, one that renders a sheet. Render in the background (Blender with `-b`), so no window covers the user's work.
 
