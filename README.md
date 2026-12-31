@@ -12,7 +12,7 @@ skills/
 ├── knowledge/      # zh-TW learning docs, requirements docs, writing, planning unknowns
 ├── productivity/   # Daily tools: Markdown to HTML, translation, weather, preview links, verify skills
 ├── app/            # app-*-fix sweeps: find, fix what is proven safe, list the rest
-├── 3d/             # 3D work: make a scene, game or video; model an anime character; animate a walk and jog; add chest physics; plant a scene; fix a mesh against reference video or pictures
+├── 3d/             # 3D work: make a scene, game or video; model an anime character; pose one from words or a picture; animate a walk and jog; add chest physics; plant a scene; fix a mesh against reference video or pictures
 └── matt/           # Workflows built on Matt Pocock's skills
 ```
 
@@ -98,6 +98,7 @@ skills/
 | [3d-leaf-light](skills/3d/3d-leaf-light/SKILL.md) | Light a 3D tree in real time so its leaves shadow each other and let sunlight through, deeper in color the more leaves the light has crossed, then add a few filters measured from reference images |
 | [3d-opencv-fix](skills/3d/3d-opencv-fix/SKILL.md) | Fix any 3D model against its reference pictures with OpenCV as the ruler: solve the camera behind each picture, measure outlines, misplaced parts, symmetry and shading by script, look at one sheet per round, and keep some angles aside for the final check |
 | [3d-plants](skills/3d/3d-plants/SKILL.md) | Plant a 3D scene by ecotope: map where sun and rain reach, where roots can hold and where people tread, then let each overlap decide what grows, so every plant and bare spot has a reason |
+| [3d-pose](skills/3d/3d-pose/SKILL.md) | Put a rigged character into a still pose asked for in words or shown in a picture: find and adjust it on Karada Pose, a free doll with human joint limits, turn the character's own bones the same way, and check limbs, feet and sleeves by numbers and side by side |
 | [3d-showpiece](skills/3d/3d-showpiece/SKILL.md) | Make a 3D game, scene or video in one long unattended run: references first, a rough version end to end, then rounds of looking at its own frames and fixing the worst, with a fresh critic before the last pass |
 | [3d-sweater-off](skills/3d/3d-sweater-off/SKILL.md) | Animate a character taking off a sweater worn over its clothes: a cloth simulation with elastic collar, cuffs and hem, hands that grip and let go, and a check that every opening came off over the head or hand instead of through the body |
 | [3d-tiptoe-fix](skills/3d/3d-tiptoe-fix/SKILL.md) | Fix the shape of bare feet on tiptoe or with pointed toes: the skin settles like elastic flesh over the bones, the difference is kept as shape keys that follow the ankle and toe angles, and every pose is measured and rendered before and after |
