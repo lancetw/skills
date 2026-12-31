@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`. Required: a drawing of the character from the front, fa
 - the **polygon budget**: a limit for the whole model, in faces or triangles, or low, medium, high, or "you choose". For scale, the author's dressed character has 21,535 faces in low poly and 210,908 subdivided;
 - the **hair**: solid locks with thickness, or hair cards (thin sheets).
 
-After that the user is away: make the other choices yourself and list them in the report. The base is a human body. For anything else, or with no drawing at all, tell the user about `/3d-anime-character`.
+After that the user is away: make the other choices yourself and list them in the report. The base is a woman's body, and its `breast` and `glutes` ratios go down to 0. For anything that isn't human, or with no drawing at all, tell the user about `/3d-anime-character`.
 
 Adapted from @toyxyz3: <https://x.com/toyxyz3/status/2138197822147297465>. The method and the fitting tool, Face Lab, are toyxyz's [Anime Character AI Guide](https://github.com/toyxyz/Anime-Character-AI-Guide): guide and base mesh under CC BY 4.0, code under MIT. This skill puts its stages in order for a run without the user, and adds the move into Blender.
 
@@ -21,38 +21,44 @@ Adapted from @toyxyz3: <https://x.com/toyxyz3/status/2138197822147297465>. The m
 
 ## Setup
 
-Clone the guide at commit `22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e` (about 100 MB) into a work folder. It needs Node.js 20 or later and no packages. Run its commands from `Face_Lab/`. Keep the user's drawings and all results outside the clone and out of version control.
+Clone the guide at commit `22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e` into a work folder: 110 MB to download, 280 MB on disk. On a slow line that took half an hour, so run it in the background. It needs Node.js 20 or later and no packages. Run its commands from `Face_Lab/`. Keep the user's drawings and all results outside the clone and out of version control.
 
 `Guide.md` is long. `Sections.json` gives the lines of each section, and the IDs in brackets below say which to read before that step. Start with REF-1 to REF-4. Where the guide stops to ask the user, use the answers from the start.
 
 ## Steps
 
 1. **Face** [HEAD-0, EYE-0, and "Fit with one front view" or "Using a 2D side view" in `Face_Lab/Engine/AGENTS.md`]. Write the job file: pixel positions of eye corners, lids, iris, nose, lips, jaw and chin.
-   - `node Engine/agent.cjs --schema` lists every field. Take the structure from `Engine/FrontExample.json` (front only) or `Engine/GuidedExample.json` (front and side), and replace every coordinate and parameter with this character's.
-   - Read positions off zoomed crops with a grid on, then convert them to the pixels of the full picture. Have a fresh subagent read them again without your list, and settle every point where the two differ by more than the width of the drawn line.
+   - `node Engine/agent.cjs --schema` lists every field. Take the structure from `Engine/FrontExample.json` (front only) or `Engine/GuidedExample.json` (front and side), and replace every coordinate and parameter with this character's. "Eye level" in the schema is halfway between `upper` and `lower`, not the center of the iris: a few pixels off there shifts the lids by as much.
+   - Read positions off zoomed crops with a grid on, then convert them to the pixels of the full picture. Have a fresh subagent read them again without your list and write them to a file. Wait for that file, then settle every point where the two differ by more than the width of the drawn line, or by 1% of the face width where no line is drawn.
+   - `outer` is where the lids meet. Under a thick outer lash that corner is hidden, further out than the last visible white. Placed on the visible white, it made the whole eye 10% narrower.
    - Points under hair go in `estimated`. The tool fills depth from its 12 stored faces, and that is a guess too: name it in the report.
-   - Solve with `node Engine/agent.cjs <job> <new folder>`. Look at `Preview.png`, `Lines.svg` (target in color, mesh in black) and the errors and warnings in `Report.json`.
+   - Solve with `node Engine/agent.cjs <job> <new folder>`. Look at `Preview.png`, `Lines.svg` (target in color, mesh in black) and the errors and warnings in `Report.json`. With a side view the tool fits its features and not its whole outline, so read `profileRmsPx` as information: the guide's own example ends at 5.9 pixels.
+   - `Report.json` compares the mesh with the points you typed, so a point read wrong still scores well. Lay the front view of the solved face over the drawing as well: lash tips, white, iris, brows and chin must land on the drawn ones.
 
-   Done when every eye, lip and jaw line is off by less than the width of the drawn line, each warning is fixed or explained, and the face reads as this character.
+   Done when every eye, lip and jaw line of the solved face lies on the drawing to within the width of the drawn line, each warning is fixed or explained, and the face reads as this character.
 
-2. **Body** ["Body fitting" and "Agent task" in `Face_Lab/Wrap/README.md`]. Copy the solved `Fit.json` and add a `body` block of ratios. `node Wrap/fit.cjs --body-ranges` lists them. Measure the body under the clothes, without hair, hat or heels. Run `low` first, then `final`.
+2. **Body** ["Body fitting" and "Agent task" in `Face_Lab/Wrap/README.md`]. Copy the solved `Fit.json` and add a `body` block of ratios. `node Wrap/fit.cjs --body-ranges` lists them. Measure the body under the clothes, without hair, hat or heels.
+   - Choose `low` or `final` first (for "you choose", `final`) and tune on that one. With the same ratios the `final` body is thinner, by up to 8% at the top of the thigh.
+   - The head keeps its size, so every length you change also changes the **head count** (height divided by crown to chin). Go in this order: `frame` until the head count fits, then `torso`, `leg`, `neck` and `arm`, then `frame` again, and the widths last.
+   - The tool draws no picture of the body. Render the OBJ straight from the front and side with the tool from step 4, scaled to the drawing's height. Give each landmark one rule that works on both pictures, such as waist = narrowest row, hips = widest row, chin = read from the side. After each run, write down its height, its width and its depth from the side, next to the drawing's.
+   - A solve takes seconds, so repeat until they agree. Hip, glute and thigh ratios move the same outline: when fixing one breaks another, solve them together with a least-squares fit to the outlines. In the test, going round one ratio at a time drifted away.
    - `bodyAdjusted: true` means the mesh cut into itself, so the tool pulled **every** ratio toward its default. Compare `bodyApplied` with what you asked for, and ease the one extreme ratio yourself.
-   - The `low` skin is about 7,500 triangles, `final` about 30,000. Pick the one that leaves the outfit and hair most of the budget.
+   - The skin is about 7,600 triangles in `low` and 30,500 in `final`. Eyes, brows and lashes add about 12,500 to either, more than the whole `low` skin. Pick the skin that leaves room for the outfit and hair. On a tight budget, rebuild the eye parts simpler.
 
-   Done when head count, shoulders, waist, crotch, knees and wrists sit at the heights and widths of the drawing.
+   Done when the head count is within 2% of the drawing, and shoulders, waist, hips, crotch, knees, ankles and fingertips are within 1% of the body height, in height and width, and in depth if there is a side view.
 
 3. **Outlines** [MESH-1, HEAD-1, HEAD-2]. The solved fit is a start. Lay the mesh's outline over each drawing at the same scale and pose, and correct where it drifts: jaw into neck, nose, shoulders, waist, limbs.
    - Correct the face in `Edit.json` and solve again, then rebuild the body from the new `Fit.json`. First run the untouched `Edit.json` into a new folder and compare the two `Fit.obj` files: they must be identical, or your edits start from a different face.
    - What the ratios can't reach gets moved in the 3D tool, after step 4. That comes last, because every new solve replaces the mesh.
 
-   Done when front, side and back agree with the drawings, and a 45° view in plain gray shows no dent, ridge or blotch while a light moves from left to right. Save this as the **approved fit**.
+   Done when the outline is within 1% of the body height in every view that was drawn, or the spot is in the report with the reason. Save this as the **approved fit**.
 
 4. **Into the 3D tool.** Use the one the user names, else one installed here that can be scripted and can render without a window. Everything from here on is scripts.
-   - `Body_Fitted.obj` is the skin: head and body in one mesh, in quads. `Body_Fitted.glb` has the same skin in triangles, plus eyes, brows and lashes. Take the skin from the OBJ and the other parts from the GLB, and delete the GLB's `Connected_skin`. Leave the `Head_Fitted` files out, or the head is there twice.
+   - `Body_Fitted.obj` is the skin: head and body in one mesh, in quads. `Body_Fitted.glb` has the same skin in triangles, plus eyes, brows and lashes. Render the untouched GLB from the front first, to compare with. Then take the skin from the OBJ and the other parts from the GLB, and delete the GLB's `Connected_skin`. Leave the `Head_Fitted` files out, or the head is there twice.
    - Both are in meters, Y up, facing +Z. Blender's importers turn both the same way, facing −Y.
    - The skin comes without UVs, rig or expressions. Unwrap it before painting. The blink and mouth shapes in the solver's `Fit.glb` belong to another mesh and can't be copied over by vertex number.
 
-   Done when a render from the front lies on the `Body_Fitted.glb` outline, and the skin is one connected piece made of quads. Then make the last corrections from step 3 and save the approved fit again.
+   Done when a render from the front lies on the outline of that first one, and the skin is one connected piece made of quads, open only at the two eye sockets. Then make the last corrections from step 3. A 45° view in plain gray, cast shadows off, must show no dent, ridge or blotch while a light moves from left to right. The base mesh has creases of its own: render a fit with default ratios the same way and count only what is new. Save the approved fit again.
 
 Build every piece of steps 5 and 6 the way the author's timelapse does: low poly first, then subdivided, then points moved on the dense mesh. Keep the low version, for the budget and for later changes.
 
