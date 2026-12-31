@@ -87,6 +87,7 @@ skills/
 | Skill | Description |
 |-------|-------------|
 | [3d-anime-character](skills/3d/3d-anime-character/SKILL.md) | Model an anime character in locked passes (proportions, face, hair clumps, outfit pieces), comparing the outline from fixed cameras after each one |
+| [3d-anime-fit](skills/3d/3d-anime-fit/SKILL.md) | Fit a ready-made base mesh to a character sheet: face solved from points on the drawing, body by ratios, outlines corrected by hand, then outfit, hair and cel shading one checked layer at a time |
 | [3d-chest-physics](skills/3d/3d-chest-physics/SKILL.md) | Give an adult 3D character believable chest movement: springs tuned per garment to a finite element study, baked or matched to an engine's spring bones, and checked on the deformed mesh |
 | [3d-concept-character](skills/3d/3d-concept-character/SKILL.md) | Build a 3D character that matches its concept art: eight A-pose views, the same grid over every drawing and render, and rounds of correction until the landmarks line up in all eight |
 | [3d-face-fix](skills/3d/3d-face-fix/SKILL.md) | Fix a 3D character's face against its drawings: outlines and eyes laid over each other as lines, the gap measured at even heights, and the mesh moved by those numbers in front, 3/4 and side views |
