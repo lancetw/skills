@@ -11,7 +11,7 @@ Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is mis
 
 Work on a copy, in the tool the project already uses. If a script builds the character, make the fix there too, or the next build brings the fault back. Everything is scripts: one command that fixes, one that measures. Render in the background (Blender with `-b`), so no window covers the user's work.
 
-Adapted from two posts. @Dopamingsa0 shows a knee before and after, and doesn't say how it was fixed: <https://x.com/Dopamingsa0/status/2138254545855942917>. Measured on that clip, the bent knee is as thick as the nearly straight one before the fix, and 1.2 times as thick after it. @HuNorris15105 names the two causes, code that keeps skin from touching and careless weights: <https://x.com/HuNorris15105/status/2138240457335304628>. From the replies: switch that code off and turn one joint alone (<https://x.com/DimmensCK/status/2138514442203926839>), and hold the volume with extra joints while the inside overlaps (<https://x.com/Machinception/status/2138370810020839925>). The weight formula, the numbers and the checks were worked out for this skill in Blender, on a made-up leg and finger, and on a made-up character whose knees and elbows a second agent fixed from an earlier draft of this text.
+Adapted from two posts. @Dopamingsa0 shows a knee before and after, and doesn't say how it was fixed: <https://x.com/Dopamingsa0/status/2138254545855942917>. In the fixed half the bent knee is rounder in front and thicker from front to back. @HuNorris15105 names the two causes, code that keeps skin from touching and careless weights: <https://x.com/HuNorris15105/status/2138240457335304628>. From the replies: switch that code off and turn one joint alone (<https://x.com/DimmensCK/status/2138514442203926839>), and hold the volume with extra joints while the inside overlaps (<https://x.com/Machinception/status/2138370810020839925>). The weight formula, the numbers and the checks were worked out for this skill in Blender, on a made-up leg and finger, and on a made-up character whose knees and elbows a second agent fixed from an earlier draft of this text.
 
 **Skin inside a bend is meant to touch and overlap.** Thigh and calf press together, and nobody sees the overlap. Code that pushes them apart digs a hollow behind the knee, and no weights can repair a joint while it runs.
 
@@ -23,7 +23,7 @@ Adapted from two posts. @Dopamingsa0 shows a knee before and after, and doesn't 
    - Cast rays from P. Start each at the number of skin layers around P, which is the faces the whole ray leaves minus those it enters. Take 1 off at each face it leaves and add 1 at each it enters. The ray is out of the body at 0. The first hit is wrong where skin overlaps.
    - **Outside**: 9 rays spread evenly from square to the upper bone to square to the lower one. The shortest, divided by the length of the outside ray at rest.
    - **Inside**: the ray opposite the middle one, divided by its length at rest.
-   - **Hole**: that inside ray enters the body again after leaving it. Its size is the gap between. Look at every degree: a 5° step missed one of 46 mm.
+   - **Hole**: that inside ray enters the body again after leaving it. Its size is the gap between. Look at every degree: the test leg had one 47 mm deep that was open for only 4°.
 
    Run it on the original. If P is outside the skin at rest, or a ray there has no length, the rest pose itself is broken and the ratios mean nothing until step 3 is done.
 
@@ -35,7 +35,7 @@ Adapted from two posts. @Dopamingsa0 shows a knee before and after, and doesn't 
    Count the rings of vertices too. The outside needs about nine across the wide zone of step 5. With five, 16 to 19% was lost at 90° whatever the weights. Add rings if there are fewer. Where the budget has no room for them, as on most game fingers, report the number you reach instead.
 
 5. **Half bone and weights.** With two bones, the outside of any joint shrinks to about cos(θ/2): 0.92 at 45°, 0.71 at 90°, 0.5 at 120°. Wider or narrower weights don't change that. One more bone does.
-   - Add a bone at P, a child of the upper bone, with the direction and roll of the lower one, that always turns half as far. In Blender: Copy Rotation from the lower bone, local to local, influence 0.5. It follows IK too. Check that it turns by half the angle about the same axis. With the roll 90° off, the outside fell from 0.96 to 0.84.
+   - Add a bone at P, a child of the upper bone, with the direction and roll of the lower one, that always turns half as far. In Blender: Copy Rotation from the lower bone, local to local, influence 0.5. It follows IK too. Check that it turns by half the angle about the same axis. With the roll 90° off, the outside fell from 0.96 to 0.78.
    - Take the weight each vertex already gives to the upper and the lower bone together, and share it out again. Leave other bones' weights alone.
 
    ```
@@ -53,8 +53,8 @@ Adapted from two posts. @Dopamingsa0 shows a knee before and after, and doesn't 
 
 6. **Clothes.** Give sleeves, trousers, socks and straps that cross the joint the weights of the skin right under them, half bone included, and any shape key you kept there. Count the skin points that lie outside the cloth over them, at rest and at every test angle. Done when bending adds none. Name any that already show at rest.
 
-7. **Export.** Blender's Preserve Volume looks like a fix and is lost in glTF and FBX: 0.98 outside at 90° came back as 0.70. Leave it off. The half bone came back unchanged in both, but only because its movement was baked into the clip. A clip that doesn't know the bone leaves it still, and the outside dropped to between 0.79 and 0.85 on the test models. So bake it into every clip, or rebuild the half turn in the engine, after animation and IK, for clips from elsewhere.
-   The exported file has no constraint left, so turning a joint by hand there proves nothing. Export a second file with a test clip that turns each joint from 0 to 135°, load it at the clip's own frame rate, and run the measure command on that. If you can run the project's engine, look there too. If not, say so.
+7. **Export.** Blender's Preserve Volume looks like a fix and is lost in glTF and FBX: 0.98 outside at 90° came back as 0.70. Leave it off. The half bone came back unchanged in both, but only because its movement was baked into the clip. Put one character in each FBX file: with six in one file, Blender baked every clip onto every character and the wrong one played. A clip that doesn't know the bone leaves it still, and the outside dropped to between 0.79 and 0.85 on the test models. So bake it into every clip, or rebuild the half turn in the engine, after animation and IK, for clips from elsewhere.
+   The exported file has no constraint left, so turning a joint by hand there proves nothing. Export a second file with a test clip that turns each joint from 0 to 135°, load it at the clip's own frame rate, and run the measure command on that. It says nothing about the clips you deliver, so check the half bone in each of those too. If you can run the project's engine, look there too. If not, say so.
 
 8. **Look.** Before and after side by side, same camera, at every test angle, then the clip that bends the joint most. Compare with the photos: round outside, one closed crease inside, no hollow, no corner. A small pit where the crease ends was still there on the test character. If the numbers hold and the shape still isn't right, for example a missing kneecap, a corrective shape driven by the angle can add it. That comes last, because it hides bad weights. It wasn't tested for this skill.
 
@@ -71,6 +71,7 @@ On the deformed mesh, for every joint you fixed. Break each one on purpose once 
 | Rest pose against the end of step 3 | no vertex moves by more than 0.1% of D | | | shifting the half bone 2 cm in pose mode |
 | Stored weights per vertex | sum to 1, and no more bones than the engine takes, often 4 | | | adding the half bone's weight without taking it from the other two |
 | Both outside rows on the exported test clip | the same within 0.03 | | | Preserve Volume on, half bone off |
+| Delivered file, loaded again: every clip, at the frame that bends the joint most | the half bone turned half as far as the lower one, within 1°, about the same axis | | | exporting with the half bone's constraint removed, which gives 0° |
 
 Done when all hold, or the report names the joint and angle that don't and why.
 
