@@ -66,7 +66,7 @@ Several moves: three to six at a time through all gates, not one gate for all of
 | **Wrists** against the forearm | 70° up or down, 90° when the palm carries weight. 30° sideways, short peaks to 40° ¹. Share out the whole angle of a slanted bend by its direction, seen from the forearm | bending one to 88° |
 | **Forearm turn**: from thumb toward the upper arm (0°), around the forearm, when the elbow is bent over 20° | 100° either way | turning the hand on by 170° |
 | **Grip**: the prop as the hand sees it | moves under 1% L while held, touches the palm side of the hand, and points the way it should | letting it slide 5 cm, moving it 6 cm off the hand, and turning it end for end |
-| **Release**: the prop's speed and direction against the point of the hand it left. After that, gravity as in Flight | up to 1.2 times the hand, 1.5 times a racket or foot ¹, and within 15° of its direction | making it leave 1.6 times as fast, and 30° too flat |
+| **Release**: the prop's speed against that of its own center in the last frame the hand carried it. For a hit or kick, against the point that struck it. After that, gravity as in Flight | up to 1.2 times the hand, 1.5 times a racket or foot ¹ | making it leave 1.6 times as fast |
 | **Body in body**, prop in body: how deep skin lies inside a part that isn't its neighbor, less what it does at rest. Inside means a winding number over 0.5 | 1.7% L, 3.5% L where two people grip ¹ or the contact table presses two parts together | putting a hand into the belly |
 | **Target**: every sourced number in the phase table, measured. Print the estimates without a verdict | inside the source's range. If it gives none, within 5°, 0.05 s, or 5% of a length or speed | — |
 

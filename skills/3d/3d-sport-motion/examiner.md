@@ -6,7 +6,7 @@ You didn't build this clip, and nobody has told you what its builder thinks of i
 2. **Pictures**, rendered fresh by you, on contact sheets. The whole body at six moments from two sides. Then close-ups of both hands, forearms, elbows, shoulders, hips and knees at the first, a middle and the last frame, and five frames in a row around each takeoff and landing.
    - Is it the typical move, in the right order, on the right side?
    - Hands closed around what they hold, thumb on the right side, no finger through it or bent backward.
-   - Does weight sit on what carries it? Does the body slow down while the feet push, or glide on afterwards? Does the effort start where the source says?
+   - Does weight sit on what carries it? Does the body slow down while the feet push, or glide on afterwards? Does the effort start where the source says? Does what is thrown or hit fly where the move sends it?
    - Skin wrung, pinched or folded the wrong way.
 3. **Numbers.** Run the measure command. Look at every frame it names, and at the frames just before and after.
 4. **Verdict**: `good`, `fix`, or `wrong` when it isn't that move. `good` only if you have looked yourself.
