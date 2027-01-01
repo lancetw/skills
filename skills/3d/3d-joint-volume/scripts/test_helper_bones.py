@@ -136,6 +136,11 @@ def arm(bend=0.03, off=0.0):
     return x.tolist(), faces, np.stack(w, 1).tolist(), (joints + [0, off, 0]).tolist()
 
 
+RENAME = """
+import bpy, sys
+bpy.data.objects["rig"].data.bones["helper lower 50"].name = "elbow half"
+bpy.ops.wm.save_as_mainfile(filepath=sys.argv[-1])
+"""
 SHRUG = """
 import bpy, json, math, sys
 from mathutils import Matrix, Vector
@@ -243,6 +248,26 @@ def test_in_blender_the_armpit_stays_with_the_chest_when_the_collarbone_drops(bl
         )
     off = np.linalg.norm(shapes[1] - shapes[0], axis=1).max()
     assert off < 0.002, f"the skin moved {off:.4f} away from where it was without helpers"
+
+
+def test_in_blender_a_half_bone_at_the_elbow_does_not_block_the_forearm(blender):
+    """--finger puts one bone at the elbow that turns half as far, the kind 3d-joint-fix adds."""
+    half, both, twice = (blender.dir / f"{n}.blend" for n in ("half", "both", "twice"))
+    blender.build("in.blend", *arm())
+    code, out = blender("in.blend", TOOL, "add", "--finger", "lower", "--out", half)
+    assert code == 0, out
+    rename = blender.dir / "rename.py"
+    rename.write_text(RENAME, encoding="utf-8")
+    code, out = blender("half.blend", rename, half)
+    assert code == 0, out
+    code, out = blender("half.blend", TOOL, "add", "--twist", "hand", "--out", both)
+    assert code == 0, out
+    code, out = blender("both.blend", TOOL, "check", "--finger", "lower", "--twist", "hand")
+    assert code == 0, out
+    for spec in (("--twist", "hand"), ("--bend", "lower")):
+        code, out = blender("both.blend", TOOL, "add", *spec, "--out", twice)
+        assert code == 1, out
+        assert "already sits where" in out
 
 
 @pytest.mark.parametrize(

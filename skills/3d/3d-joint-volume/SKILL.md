@@ -36,12 +36,12 @@ It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 
    | Fingers | `--finger` | every finger and thumb bone that bends |
 
    - `straight at rest`: the script can't tell which way the joint folds. Add the bone's own axis, `lowerarm_l:x`, `:-x`, `:z` or `:-z`, and look at the sheet to see that it folds the right way.
-   - `already sits where the helpers of … go`, from `add`: the rig has a twist or half bone there. Leave that joint out, or start from the file before it was added.
+   - `already sits where the helpers of … go`, from `add`: the rig has a twist or half bone there. Leave that joint out, or start from the file before it was added. A half bone at the elbow, such as `3d-joint-fix` adds, stops `--bend` there but not `--twist`.
    - `outside the skin`: the bone and the mesh don't line up. Stop and tell the user.
 
    Done when every joint the user asked for has its bone listed, or a reason it was left out.
 
-2. **Check.** Run `check`. It turns each joint alone, without the clips and the rig's own constraints. `kept` is the least share of its distance from the joint, or from the forearm's axis, that any vertex keeps. It must be at least 0.90. If nothing misses and the sheet looks right, say so and stop.
+2. **Check.** Run `check`. It turns each joint alone, without the clips and the rig's own constraints, except on bones that follow that joint. `kept` is the least share of its distance from the joint, or from the forearm's axis, that any vertex keeps. It must be at least 0.90. If nothing misses and the sheet looks right, say so and stop.
 
    | Joint | Helpers | Test body before, worst | After, worst |
    |---|---|---|---|

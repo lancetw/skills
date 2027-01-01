@@ -148,6 +148,9 @@ class Joint:
         place, host = (self.start, self.parent) if self.twist else (self.at, self.name)
         for other in self.rig.data.bones:
             near = np.linalg.norm(np.array(other.head_local) - place) < 0.01 * self.size
+            # a half bone for the elbow starts here too, but hangs from the upper arm
+            if self.twist:
+                near = near and other.parent == self.rig.data.bones[self.parent]
             if near and other.use_deform and other.name not in (host, self.parent):
                 sys.exit(
                     f"{other.name} already sits where the helpers of {self.name} go. "
@@ -275,8 +278,9 @@ def pose(joint, degrees):
     bpy.context.view_layer.update()
 
 
-def still(rig, skins):
+def still(rig, skins, joints):
     """Rest pose, moved by nothing but the armature. The file is saved before this."""
+    names = [j.name for j in joints]
     if rig.animation_data:
         rig.animation_data.action = None
         rig.animation_data.use_nla = False
@@ -284,7 +288,8 @@ def still(rig, skins):
         if not b.name.startswith(MARK):
             b.matrix_basis.identity()
             for c in b.constraints:
-                c.mute = True
+                # a half bone of the rig's own follows a joint under test, and has to go on doing so
+                c.mute = c.mute or getattr(c, "subtarget", "") not in names
     for s in skins:
         for m in s.ob.modifiers:
             m.show_viewport = m.type == "ARMATURE"
@@ -441,7 +446,7 @@ def main(argv):
             s.w = trim(s.w, s.had)
             s.store(s.w, s.had)
         bpy.ops.wm.save_as_mainfile(filepath=str(Path(a.out).resolve()))
-    still(rig, skins)
+    still(rig, skins, joints)
     cells = {}
     good = measure(joints, skins, "after" if a.mode == "add" else "as it is", cells)
     if a.mode == "add":  # the file is saved: from here on only the pictures need the old weights
