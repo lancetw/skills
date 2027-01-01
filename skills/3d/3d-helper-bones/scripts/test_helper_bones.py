@@ -155,7 +155,14 @@ def blender(tmp_path):
         pytest.skip("needs Blender")
 
     def run(file, script, *args):
-        cmd = ["blender", "-b", *([tmp_path / file] if file else []), "--python-exit-code", "9"]
+        cmd = [
+            "blender",
+            "-b",
+            "--disable-autoexec",
+            *([tmp_path / file] if file else []),
+            "--python-exit-code",
+            "9",
+        ]
         done = subprocess.run(
             [*map(str, cmd), "-P", str(script), "--", *map(str, args)],
             capture_output=True,

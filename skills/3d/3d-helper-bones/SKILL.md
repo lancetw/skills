@@ -11,18 +11,18 @@ Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is mis
 
 Render in the background, so no window covers the user's work: Blender with `-b`.
 
-Adapted from @KASGAMESTUDIO: <https://x.com/KASGAMESTUDIO/status/2138607853392773198>. The author's: joints cave in for lack of bones, not muscles. Three helpers share the twist along the forearm, three share the bend at the elbow, the shoulder works the same way, and each finger joint gets one. From the author's replies: the elbow's three turn 1/4, 1/2 and 3/4 of the bend (<https://x.com/KASGAMESTUDIO/status/2138665862664265910>), and knees work too (<https://x.com/KASGAMESTUDIO/status/2138772546204184654>). How the skin is shared among them isn't published. The rule below, the twist shares of 1/3, 2/3 and all, the script, the numbers and the checks were worked out for this skill on a made-up arm and a MakeHuman body.
+Adapted from @KASGAMESTUDIO: <https://x.com/KASGAMESTUDIO/status/2138607853392773198>. The author's: joints cave in for lack of bones, not muscles. Three helpers share the twist along the forearm, three share the bend at the elbow, the shoulder works the same way, and each finger joint gets one. From the author's replies: the elbow's three turn 1/4, 1/2 and 3/4 of the bend (<https://x.com/KASGAMESTUDIO/status/2138665862664265910>), and knees work too (<https://x.com/KASGAMESTUDIO/status/2138772546204184654>). How the skin is shared among them isn't published. The rule below, the twist shares of 1/3, 2/3 and all, the shoulder's second set of three, the script, the numbers and the checks were worked out for this skill on a made-up arm and a MakeHuman body.
 
 **Skin that follows two bones takes the straight line between them.** Halfway through a bend of θ it ends up at cos(θ/2) of its distance from the joint: 0.71 at 90°, 0.5 at 120°. Helpers in between make every step small. A vertex's weights already say how far it turns, so each one goes to the two bones whose turn is closest to its own, and its average turn stays the same. Nothing is repainted.
 
 [`scripts/helper_bones.py`](scripts/helper_bones.py) does this inside Blender, tested in 5.3:
 
 ```
-blender -b model.blend --python-exit-code 9 -P helper_bones.py -- check --bend lowerarm_l calf_l --raise upperarm_l --finger index_02_l --twist hand_l --sheet before.png
-blender -b model.blend --python-exit-code 9 -P helper_bones.py -- add   (the same bones) --out fixed.blend --sheet after.png
+blender -b --disable-autoexec model.blend --python-exit-code 9 -P helper_bones.py -- check --bend lowerarm_l calf_l --raise upperarm_l --finger index_02_l --twist hand_l --sheet before.png
+blender -b --disable-autoexec model.blend --python-exit-code 9 -P helper_bones.py -- add   (the same bones) --out fixed.blend --sheet after.png
 ```
 
-It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 when it crashes. The other steps have no command: write a short script for each and keep it with the output.
+It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 when it crashes. The other steps have no command: write a short script for each and keep it with the output. `--disable-autoexec` keeps scripts inside a downloaded character from running; the helpers still work with it.
 
 ## Steps
 
@@ -39,6 +39,8 @@ It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 
    - `already sits where the helpers of … go`, from `add`: the rig has a twist or half bone there. Leave that joint out, or start from the file before it was added.
    - `outside the skin`: the bone and the mesh don't line up. Stop and tell the user.
 
+   Done when every joint the user asked for has its bone listed, or a reason it was left out.
+
 2. **Check.** Run `check`. It turns each joint alone, without the clips and the rig's own constraints. `kept` is the least share of its distance from the joint, or from the forearm's axis, that any vertex keeps. It must be at least 0.90. If nothing misses and the sheet looks right, say so and stop.
 
    | Joint | Helpers | Test body before, worst | After, worst |
@@ -53,6 +55,8 @@ It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 
 
    More bones at the elbow didn't pay. Measured another way, by rays from the elbow to the outside of the skin with the forearm turned 140°, the thinnest spot kept 0.34 without helpers, 0.76 with one, 0.87 with three and 0.86 with five.
 
+   Done when every joint has a number and a sheet.
+
 3. **Add.** Run `add` with the same bones. Every mesh the rig moves is changed, clothes included, so clothes with the skin's weights keep moving with it. The bones that were there, their clips and the rest shape don't change. Helpers follow clips and IK.
    Done when it exits with 0.
 
@@ -65,8 +69,10 @@ It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 
    | The twist sits at the elbow instead of along the forearm | the clip turns the forearm bone, not the hand. `--bend` keeps the elbow thick then, 0.71 before and 0.98 after at 90°, but the turn isn't spread |
    | Skin caves in although `kept` is high | something moves it after the bones: shape keys, collision or smoothing. `3d-joint-fix`, if installed, finds and removes it |
 
+   Done when every sheet and every one of those renders has been opened, and each fault seen is fixed or listed in the report.
+
 5. **Export.** Constraints and drivers don't leave Blender. What leaves is their movement, baked into each clip.
-   - Blender's glTF and FBX exporters bake it by default. Loaded into Blender again, both came back with 0.0 mm of difference in six poses. Blender starts an FBX clip at frame 1, so compare it with that shift.
+   - Blender's glTF and FBX exporters bake it by default. Loaded into Blender again, both came back with 0.0 mm of difference in six poses. Blender starts an FBX clip at frame 1, so compare it with that shift. glTF keeps four bones per vertex. The script stays within four unless a vertex had more, and there the smallest are dropped.
    - Preserve Volume hides this fault in Blender and is lost on export. The script switches it off.
    - Clips the engine gets from elsewhere, or IK in the engine, leave the helpers still, and the joint caves in as it did without them. Rebuild them in code, after animation and IK. The number in a helper's name is its share in percent, 33 and 67 being 1/3 and 2/3. These rules gave Blender's pose in all 75 frames of a test clip:
 
@@ -79,6 +85,7 @@ It exits with 0 when every joint passes, 1 when one misses or is refused, and 9 
    - Elbow, shoulder and forearm add twelve bones per arm.
 
    Load the exported file again and compare the skin with Blender's in the frames where the joints turn most. If the project's engine can't be run, say so.
+   Done when the last check below passes on the exported file.
 
 ## Checks
 

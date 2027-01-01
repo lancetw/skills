@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check, and fix, joints of a rigged character that lose their thickness when they bend or twist.
 
-    blender -b in.blend --python-exit-code 9 -P helper_bones.py -- check --bend lowerarm_l --twist hand_l
-    blender -b in.blend --python-exit-code 9 -P helper_bones.py -- add --bend lowerarm_l --twist hand_l --out out.blend --sheet x.png
+    blender -b --disable-autoexec in.blend --python-exit-code 9 -P helper_bones.py -- check --bend lowerarm_l --twist hand_l
+    blender -b --disable-autoexec in.blend --python-exit-code 9 -P helper_bones.py -- add --bend lowerarm_l --twist hand_l --out out.blend --sheet x.png
 
 add puts helper bones into the joint, each turning a fixed part of the way, and hands every vertex
 over to the two whose turn is closest to its own. The bones that were there, their clips and the
