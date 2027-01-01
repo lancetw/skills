@@ -1,6 +1,6 @@
 # Only for the tests: Blender brings its own numpy.
 [project]
-name = "helper-bones-tests"
+name = "joint-volume-tests"
 version = "0"
 requires-python = ">=3.11"
 dependencies = ["numpy"]

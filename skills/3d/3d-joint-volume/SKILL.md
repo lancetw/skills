@@ -1,11 +1,11 @@
 ---
-name: 3d-helper-bones
+name: 3d-joint-volume
 description: Keep a rigged 3D character's forearms, elbows, shoulders, knees and fingers thick when they twist or bend. A script adds helper bones that each turn part of the way, hands the skin's existing weights over to them without repainting, and measures and renders every joint before and after.
 disable-model-invocation: true
 argument-hint: "<rigged character file> [forearms | elbows | shoulders | knees | fingers | all] [clip] [engine]"
 ---
 
-# 3D Helper Bones
+# 3D Joint Volume
 
 Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is missing. Default: forearms, elbows, shoulders and knees, both sides. Work on a copy.
 

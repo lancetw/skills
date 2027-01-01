@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "helper-bones-tests"
+name = "joint-volume-tests"
 version = "0"
 source = { virtual = "." }
 dependencies = [
