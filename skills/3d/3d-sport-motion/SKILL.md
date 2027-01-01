@@ -79,4 +79,4 @@ Several moves: three to six at a time through all gates, not one gate for all of
 - The examiner's last verdict, how many rounds it took, and the faults that sit in the character.
 - The target table with its sources. Say plainly which numbers are estimates.
 - **Still weak**: what a coach of that sport would point at, worst first.
-- **Not checked.** The move is made for animation. It is not training or medical advice.
+- **Not checked.** The move is made for animation.
