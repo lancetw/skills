@@ -20,7 +20,7 @@ The **core** is where the crown spreads from: one point in the middle of a round
 ## Steps
 
 1. **Tree.** Get a trunk, branches and clumps with visible gaps between them, from the user's mesh, the project's own tree tool, or a script. Without gaps there is nothing for the dark shapes to fill, and no coloring brings them back.
-   The author grew the trees in TreeLab, <https://github.com/EX3D/treelab> (code MIT, textures under their own terms in `CREDITS.md`). It runs in a browser and loads `.glb` files, but has no button to export a tree as a mesh, so budget a script for that. Ask before downloading it.
+   The author grew the trees in TreeLab, <https://github.com/EX3D/treelab> (code MIT, textures under their own terms in `CREDITS.md`). It runs in a browser and loads `.glb` files, but has no button to export a tree as a mesh, so budget a script for that.
    Record for every leaf its cluster, and for every cluster its clump, center and radius.
    Done when the crown, rendered as one flat color against the sky, already reads as the species.
 

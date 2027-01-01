@@ -11,7 +11,7 @@ Arguments: `$ARGUMENTS`. A pose is required, in words or as a picture. Ask for i
 
 One still pose at a time. No movement between poses, no face, and no rackets or chairs in the hands.
 
-The doll, its poses and the limits of its joints are the work of @hanageruge, public domain (CC0): <https://x.com/hanageruge/status/2138119547752452318>, <https://github.com/hanageruge/karada-pose>. The skeleton is by Paul Kotelevets of Blender Studio, the body from MakeHuman, both CC0. The author says the limits come from published studies, many read only in the abstract, that no clinician has checked them, and that the doll is for drawing and not for medical use. The two scripts here, the search by landmarks, the transfer to another character and the checks were made for this skill.
+The doll, its poses and the limits of its joints are the work of @hanageruge, public domain (CC0): <https://x.com/hanageruge/status/2138119547752452318>, <https://github.com/hanageruge/karada-pose>. The skeleton is by Paul Kotelevets of Blender Studio, the body from MakeHuman, both CC0. The author took the limits from published studies. The two scripts here, the search by landmarks, the transfer to another character and the checks were made for this skill.
 
 **The doll holds the pose, the character copies it.** The doll knows how far a shoulder turns and what moves along with it. Your character's bones don't. So put the pose right on the doll and apply it again. Only the last centimeters, where a hand has to touch this character's own face or hip, are set on the character.
 

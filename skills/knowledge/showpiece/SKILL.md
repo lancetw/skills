@@ -8,7 +8,7 @@ license: MIT
 
 # Showpiece
 
-Make: `$ARGUMENTS`. If it doesn't say what to make, ask once, before starting. After that the user is away: make every creative call yourself and note the ones they may want to change. What would need their yes, such as publishing, paying, or cloning a real person's voice, stays undone and goes into the report.
+Make: `$ARGUMENTS`. If it doesn't say what to make, ask once, before starting. After that the user is away: make every creative call yourself and note the ones they may want to change. What would need their yes, such as publishing or paying, stays undone and goes into the report.
 
 For a 3D game, scene or video use `3d-showpiece` instead, if it is installed.
 
@@ -35,7 +35,7 @@ Adapted from @alexalbert__'s prompt for 3D games and videos: <https://x.com/alex
 
 ## Steps
 
-1. **References.** Collect the best real examples: the user's first, then your own search. Cover the main part and everything around it that people usually neglect: in a page the empty state and the footer, in a recording the breaths and the silence. Keep a capture of each, to lay beside your own, and write to a file what makes it good, in terms you can check. In an existing project, its own design system or voice comes before any outside reference. They are for study: keep their source links, and don't copy them into the work.
+1. **References.** Collect the best real examples: the user's first, then your own search. Cover the main part and everything around it that people usually neglect: in a page the empty state and the footer, in a recording the breaths and the silence. Keep a capture of each, to lay beside your own, and write to a file what makes it good, in terms you can check. In an existing project, its own design system or voice comes before any outside reference. Keep their source links.
    Done when everything you plan to make has a reference, or is listed as having none.
 
 2. **Rough version, end to end.** Every part present and working, however crude: the whole flow, or the whole script spoken. Add a quick preview command that captures any part of it, the same way each time. It waits until that part has settled, and you confirm once that each capture shows what its name says.

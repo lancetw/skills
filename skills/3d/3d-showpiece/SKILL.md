@@ -17,7 +17,7 @@ Adapted from @alexalbert__: <https://x.com/alexalbert__/status/21351093654013092
 
 ## Steps
 
-1. **References.** Collect pictures and footage of the real thing: the user's first, then your own search. Cover the main subject, each background element (ground, sky, water, plants, crowds), the light, and how things move. Write down what makes each one look real. They are for study: keep their source links, and don't ship them in the work.
+1. **References.** Collect pictures and footage of the real thing: the user's first, then your own search. Cover the main subject, each background element (ground, sky, water, plants, crowds), the light, and how things move. Write down what makes each one look real. Keep their source links.
    Done when everything you plan to show has a reference, or is listed as having none.
 
 2. **Rough version, end to end.** Every part present and running, however crude: the full length of the video, or the game from start to finish. Add a quick preview command that saves a still or a run of consecutive frames from any moment and camera, the same way each time.

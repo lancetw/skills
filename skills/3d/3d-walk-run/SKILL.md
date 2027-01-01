@@ -127,5 +127,5 @@ One stylized character, leg length 763 mm, 30 fps. A starting point to scale and
 - **The result** first: the file, the actions and their frame ranges, and a video or contact sheet.
 - The checks as a table, before and after when repairing, with the worst frame of each.
 - **Still weak**: what an animator would point at, worst first.
-- **Not covered**: kneecap, muscle bulge and cloth, unless asked for. Forces and muscle activity can't be read from this, so it is no use for medical gait analysis.
+- **Not covered**: kneecap, muscle bulge and cloth, unless asked for. Forces and muscle activity can't be read from this.
 - Style choices the user may want to change, and the commands to rebuild and measure.

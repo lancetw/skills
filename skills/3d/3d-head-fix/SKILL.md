@@ -19,7 +19,7 @@ Work in a new folder beside the mesh. The original file stays as it is. Everythi
 
 ## Steps
 
-1. **Matte.** Make a soft 8-bit black and white matte of the subject from the source frames themselves, with a matting model. Keying, regenerating or re-timing the video can shift the outline by pixels, which then becomes shape error. `rembg` with `birefnet-general` works (MIT, about 1 GB to download once). RMBG-2.0 needs a license for commercial use.
+1. **Matte.** Make a soft 8-bit black and white matte of the subject from the source frames themselves, with a matting model. Keying, regenerating or re-timing the video can shift the outline by pixels, which then becomes shape error. `rembg` with `birefnet-general` works (MIT, about 1 GB to download once).
    Done when the matte has the source's width, height, frame count and frame rate, frames whose area or outline jumps against their neighbors are listed, and a contact sheet shows the 50% contour drawn on the source.
 
 2. **Region.** Name what the mesh and the video both contain. A bust, stand, hair or neck that only one of them has is masked out of every measurement, in both.

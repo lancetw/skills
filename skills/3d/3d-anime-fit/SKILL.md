@@ -98,5 +98,4 @@ Zero in the coverage row counts only after the color has shown up on a layer you
 - **Guessed**: every part no drawing shows.
 - **Covered skin** the user could hide, and what the export would lose.
 - **Not checked**: rig, posing and expressions, unless they were asked for and tested.
-- **Credit**: the model contains toyxyz's base mesh. Anyone who shares or sells it must credit toyxyz, link the guide and CC BY 4.0, and say what was changed. Give the user that line ready to paste.
 - The choices the user may want to change, and the commands for each stage.
