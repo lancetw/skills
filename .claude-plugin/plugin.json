@@ -11,6 +11,7 @@
     "./skills/3d/3d-gouache-tree",
     "./skills/3d/3d-head-build",
     "./skills/3d/3d-head-fix",
+    "./skills/3d/3d-helper-bones",
     "./skills/3d/3d-joint-fix",
     "./skills/3d/3d-leaf-light",
     "./skills/3d/3d-opencv-fix",

@@ -7,7 +7,7 @@ argument-hint: "<rigged character file> [knees | elbows | fingers | all] [clip] 
 
 # 3D Joint Fix
 
-Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is missing. Default: knees and elbows. Shoulders and hips turn in every direction and are out of scope: name them in the report if they look bad.
+Arguments: `$ARGUMENTS`. A rigged character is required. Ask for it if it is missing. Default: knees and elbows. Shoulders and hips turn in every direction and are out of scope: name them in the report if they look bad. For shoulders and twisted forearms, tell the user about `/3d-helper-bones`.
 
 Work on a copy, in the tool the project already uses. If a script builds the character, make the fix there too, or the next build brings the fault back. Everything is scripts: one command that fixes, one that measures. Render in the background (Blender with `-b`), so no window covers the user's work.
 
