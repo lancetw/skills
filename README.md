@@ -9,7 +9,7 @@ Skills live under `skills/<category>/<skill-name>/`. `npx skills` finds them rec
 ```
 skills/
 ├── bible/          # Bible study: interpretation, devotionals, fact-check, web reader
-├── knowledge/      # zh-TW learning docs, requirements docs, writing, planning unknowns
+├── knowledge/      # zh-TW learning docs, requirements docs, writing, planning unknowns, working to a professional standard
 ├── productivity/   # Daily tools: Markdown to HTML, translation, weather, preview links, verify skills
 ├── app/            # app-*-fix sweeps: find, fix what is proven safe, list the rest
 ├── 3d/             # 3D work: make a scene, game or video; model an anime character; pose one from words or a picture; animate a walk and jog; add chest physics; plant a scene; fix a mesh against reference video or pictures
@@ -35,6 +35,7 @@ skills/
 | [know-your-unknowns](skills/knowledge/know-your-unknowns/SKILL.md) | Surface unknowns as interactive HTML artifacts — 11 techniques for before, during, and after implementation |
 | [aim](skills/knowledge/aim/SKILL.md) | Rewrite a task prompt to aim higher in altitude, depth and range — returns the prompt, does not run it |
 | [judgment-calls](skills/knowledge/judgment-calls/SKILL.md) | Build a task while logging every judgment call (the taste and design decisions the prompt left open), then list each with the options passed over and why |
+| [showpiece](skills/knowledge/showpiece/SKILL.md) | Make a web page, voice-over, video, deck or anything else people see, hear or use in one long unattended run: references first, a rough version end to end, then rounds of checking it the way its audience will and fixing the worst, with a fresh critic before the last pass |
 
 ### Productivity &nbsp;·&nbsp; `skills/productivity/`
 
