@@ -30,7 +30,7 @@ Adapted from @alexalbert__'s prompt for 3D games and videos: <https://x.com/alex
 **Anything else**: before you build, fill in the same four cells for it. If nothing in it moves, the third is what someone gets in the first three seconds. For the last one, ask what could be wrong while every check still passes.
 
 **Speech you can't hear.** If a model or tool here takes audio in, give it the clip and the reference. Without one:
-- **Readings.** A recognizer writes the word it expects: a voice made to read 銀行 as *yínxíng* still came back as 銀行. So make the whole sentence twice more with the same voice and settings, once spelled so the word can only be read right (銀航), once so it can only be read wrong (銀形), and compare the sound itself, for example mel spectrograms aligned by dynamic time warping. The clip must lie clearly closer to the right one. A substitute can also shift the phrasing, so if the result is close, try another with the same sound. Still close: reword the sentence, or list the word under **Not checked**.
+- **Readings.** A recognizer writes the word it expects: a voice made to read 銀行 as *yínxíng* still came back as 銀行. So make the whole sentence twice more with the same voice and settings, once spelled so the word can only be read right (銀航), once so it can only be read wrong (銀形), and compare the sound itself, for example mel spectrograms aligned by dynamic time warping. Judge by the 0.3 s around the word where they differ most: averaged over the sentence, right and wrong came out nearly the same. Many voices also differ from take to take, so make the same sentence twice to see how much. The clip must lie clearly closer to the right one, by more than that. A substitute can shift the phrasing, so if the result is close, try another with the same sound. Still close: reword the sentence, or list the word under **Not checked**.
 - **Delivery.** Plot pitch and loudness over time beside the reference. Flat or repeated contours and pauses in the wrong place show there. With no recording to measure, write down your own targets and call them estimates in the report. Whether it sounds human still goes under **Not checked**.
 
 ## Steps
@@ -45,7 +45,9 @@ Adapted from @alexalbert__'s prompt for 3D games and videos: <https://x.com/alex
    - Name the one thing that is worst for the audience, fix that, and check the same place again, plus what the fix could have disturbed.
 
    A measurement counts once it has caught a fault: as soon as a version passes it, plant the fault it is for in a copy and see it reported. Do that again when you change the measurement. What only an eye or ear can judge is the critic's job.
+
    Something still wrong after about three tweaks gets thrown out and rebuilt another way. Keep the last good version until the new one is better.
+
    Done when a whole round finds nothing a professional would point at, or when the time kept for the next step begins.
 
 4. **Fresh critic.** What you have now is a first draft. Give a new subagent the brief, the references, the four cells, and the work itself: captures, audio, and the running build if there is one. Leave out your reasoning and what you think of it, and tell it not to read the source. If it can't take the work in directly, as with most agents and audio, give it the transcript, measurements and plots, and have it say what it couldn't judge. Ask for a picky expert's list, worst first, with the exact place of each fault. No subagents available: do it yourself from the output alone, and say so in the report.
