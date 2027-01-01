@@ -36,6 +36,7 @@ skills/
 | [aim](skills/knowledge/aim/SKILL.md) | Rewrite a task prompt to aim higher in altitude, depth and range — returns the prompt, does not run it |
 | [judgment-calls](skills/knowledge/judgment-calls/SKILL.md) | Build a task while logging every judgment call (the taste and design decisions the prompt left open), then list each with the options passed over and why |
 | [showpiece](skills/knowledge/showpiece/SKILL.md) | Make a web page, voice-over, video, deck or anything else people see, hear or use in one long unattended run: references first, a rough version end to end, then rounds of checking it the way its audience will and fixing the worst, with a fresh critic before the last pass |
+| [unasked-rules](skills/knowledge/unasked-rules/SKILL.md) | Search local agent session history, read-only, for every time a model put its own morals, rules or mission into the work unasked, with the quote, exact model, date, session and whether it is still live in a repo |
 
 ### Productivity &nbsp;·&nbsp; `skills/productivity/`
 
